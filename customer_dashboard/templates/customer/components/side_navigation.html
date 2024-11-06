@@ -1,0 +1,84 @@
+<div class="app-menu navbar-menu">
+  <!-- LOGO -->
+  <div class="navbar-brand-box">
+    <button
+      type="button"
+      class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+      id="vertical-hover"
+    >
+      <i class="ri-record-circle-line"></i>
+    </button>
+  </div>
+
+  <div id="scrollbar">
+    <div class="container-fluid">
+      <div id="two-column-menu"></div>
+      <ul class="navbar-nav" id="navbar-nav">
+        <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+
+        <!-- Customer Dashboard Overview -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'customer:dashboard' %}">
+            <i class="ri-dashboard-2-line"></i>
+            <span data-key="t-dashboard">Dashboard Overview</span>
+          </a>
+        </li>
+
+        <!-- Book Appointment -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'customer:book_appointment' %}"
+          >
+            <i class="ri-calendar-check-line"></i>
+            <span data-key="t-book-appointment">Book Appointment</span>
+          </a>
+        </li>
+
+        <!-- My Appointments -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'customer:appointments' %}"
+          >
+            <i class="ri-calendar-line"></i>
+            <span data-key="t-my-appointments">My Appointments</span>
+          </a>
+        </li>
+
+        <!-- My Stylists -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'customer:stylists' %}">
+            <i class="ri-scissors-line"></i>
+            <span data-key="t-my-stylists">My Stylists</span>
+          </a>
+        </li>
+
+        <!-- My Reviews -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'customer:reviews' %}">
+            <i class="ri-star-line"></i>
+            <span data-key="t-my-reviews">My Reviews</span>
+          </a>
+        </li>
+
+        <!-- Payment History -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'customer:payments' %}">
+            <i class="ri-money-dollar-circle-line"></i>
+            <span data-key="t-payment-history">Payment History</span>
+          </a>
+        </li>
+
+        <!-- Profile Settings -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'customer:profile' %}">
+            <i class="ri-user-settings-line"></i>
+            <span data-key="t-profile">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sidebar-background"></div>
+</div>

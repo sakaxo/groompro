@@ -1,0 +1,158 @@
+{% extends '../base.html' %}
+<!--  -->
+{% block pagetitle %}Dashboard Overview{% endblock %}
+<!--  -->
+{% block content %}
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card crm-widget">
+      <div class="card-body p-0">
+        <div class="row row-cols-xxl-5 row-cols-md-3 row-cols-1 g-0">
+          <!-- Total Users -->
+          <div class="col">
+            <div class="py-4 px-3">
+              <h5 class="text-muted text-uppercase fs-13">
+                Total Users
+                <i
+                  class="ri-arrow-up-circle-line text-success fs-18 float-end align-middle"
+                ></i>
+              </h5>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <i class="ri-user-3-line display-6 text-muted cfs-22"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h2 class="mb-0 cfs-22">
+                    <span class="counter-value" data-target="{{ total_users }}"
+                      >0</span
+                    >
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Total Stylists -->
+          <div class="col">
+            <div class="mt-3 mt-md-0 py-4 px-3">
+              <h5 class="text-muted text-uppercase fs-13">
+                Stylists
+                <i
+                  class="ri-arrow-up-circle-line text-success fs-18 float-end align-middle"
+                ></i>
+              </h5>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <i class="ri-scissors-2-line display-6 text-muted cfs-22"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h2 class="mb-0 cfs-22">
+                    <span
+                      class="counter-value"
+                      data-target="{{ total_stylists }}"
+                      >0</span
+                    >
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Total Branches -->
+          <div class="col">
+            <div class="mt-3 mt-md-0 py-4 px-3">
+              <h5 class="text-muted text-uppercase fs-13">
+                Branches
+                <i
+                  class="ri-arrow-down-circle-line text-danger fs-18 float-end align-middle"
+                ></i>
+              </h5>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <i class="ri-building-line display-6 text-muted cfs-22"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h2 class="mb-0 cfs-22">
+                    <span
+                      class="counter-value"
+                      data-target="{{ total_branches }}"
+                      >0</span
+                    >
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Total Services -->
+          <div class="col">
+            <div class="mt-3 mt-lg-0 py-4 px-3">
+              <h5 class="text-muted text-uppercase fs-13">
+                Services
+                <i
+                  class="ri-arrow-up-circle-line text-success fs-18 float-end align-middle"
+                ></i>
+              </h5>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <i
+                    class="ri-scissors-cut-line display-6 text-muted cfs-22"
+                  ></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h2 class="mb-0 cfs-22">
+                    <span
+                      class="counter-value"
+                      data-target="{{ total_services }}"
+                      >0</span
+                    >
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Total Appointments -->
+          <div class="col">
+            <div class="mt-3 mt-lg-0 py-4 px-3">
+              <h5 class="text-muted text-uppercase fs-13">
+                Appointments
+                <i
+                  class="ri-arrow-down-circle-line text-danger fs-18 float-end align-middle"
+                ></i>
+              </h5>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <i
+                    class="ri-calendar-event-line display-6 text-muted cfs-22"
+                  ></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h2 class="mb-0 cfs-22">
+                    <span
+                      class="counter-value"
+                      data-target="{{ total_appointments }}"
+                      >0</span
+                    >
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+        </div>
+        <!-- end row -->
+      </div>
+      <!-- end card body -->
+    </div>
+    <!-- end card -->
+  </div>
+  <!-- end col -->
+</div>
+<!-- end row -->
+
+{% endblock %}

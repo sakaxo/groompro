@@ -1,0 +1,81 @@
+<div class="app-menu navbar-menu">
+  <!-- LOGO -->
+  <div class="navbar-brand-box">
+    <button
+      type="button"
+      class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+      id="vertical-hover"
+    >
+      <i class="ri-record-circle-line"></i>
+    </button>
+  </div>
+
+  <div id="scrollbar">
+    <div class="container-fluid">
+      <div id="two-column-menu"></div>
+      <ul class="navbar-nav" id="navbar-nav">
+        <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+
+        <!-- Barber Dashboard Overview -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:dashboard' %}">
+            <i class="ri-dashboard-2-line"></i>
+            <span data-key="t-dashboard">Dashboard Overview</span>
+          </a>
+        </li>
+
+        <!-- Manage Appointments -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:appointments' %}">
+            <i class="ri-calendar-line"></i>
+            <span data-key="t-appointments">My Appointments</span>
+          </a>
+        </li>
+
+        <!-- View Earnings -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:earnings' %}">
+            <i class="ri-money-dollar-circle-line"></i>
+            <span data-key="t-earnings">Earnings</span>
+          </a>
+        </li>
+
+        <!-- Leave Requests -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'barber:leave_requests' %}"
+          >
+            <i class="ri-time-line"></i>
+            <span data-key="t-leave-requests">Leave Requests</span>
+          </a>
+        </li>
+
+        <!-- Customer Reviews -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:reviews' %}">
+            <i class="ri-star-line"></i>
+            <span data-key="t-reviews">Customer Reviews</span>
+          </a>
+        </li>
+
+        <!-- Schedule Management -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:schedule' %}">
+            <i class="ri-calendar-check-line"></i>
+            <span data-key="t-schedule">Schedule Management</span>
+          </a>
+        </li>
+
+        <!-- Profile Settings -->
+        <li class="nav-item">
+          <a class="nav-link menu-link" href="{% url 'barber:profile' %}">
+            <i class="ri-user-settings-line"></i>
+            <span data-key="t-profile">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sidebar-background"></div>
+</div>

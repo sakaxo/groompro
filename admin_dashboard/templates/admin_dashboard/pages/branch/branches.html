@@ -1,0 +1,138 @@
+{% extends '../../base.html' %} {% load static %}
+
+<!--  -->
+{% block pagetitle %}Branches{% endblock %}
+<!--  -->
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <a
+      href="javascript:void(0);"
+      class="btn btn-primary"
+      onclick="openBranchModal()"
+    >
+      <i class="ri-add-fill me-1 align-bottom"></i> Add Branch
+    </a>
+
+    <div class="search-box">
+      <input
+        type="text"
+        class="form-control search"
+        placeholder="Search..."
+        id="searchBranch"
+      />
+      <i class="ri-search-line search-icon"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Branch List -->
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-nowrap">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Branch Name</th>
+            <th scope="col">Location</th>
+            <th scope="col">Phone</th>
+
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="branchesTableBody">
+          <!-- loading -->
+          <tr>
+            <td colspan="5" class="text-center">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Branch Modal -->
+<div
+  class="modal fade"
+  id="branchModal"
+  tabindex="-1"
+  aria-labelledby="branchModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="branchModalLabel">Add Branch</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p class="form-text text-muted">
+          Please fill out all fields. All fields are required.
+        </p>
+        <form
+          id="branchForm"
+          action="{% url 'admin_app:create_update_branch' %}"
+        >
+          {% csrf_token %}
+          <input type="hidden" name="branch_id" id="branch-id" />
+
+          <div class="mb-3">
+            <label for="branch-name" class="form-label"
+              >Branch Name <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="branch-name"
+              name="name"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="branch-location" class="form-label"
+              >Location<span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="branch-location"
+              name="location"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="branch-phone" class="form-label"
+              >Phone <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="branch-phone"
+              name="phone"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="branchModalSubmit">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+<!--  -->
+{% block pageScripts %}
+<script src="{% static 'admin_dashboard/js/branches.js' %}"></script>
+{% endblock pageScripts %}

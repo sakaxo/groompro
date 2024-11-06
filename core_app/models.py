@@ -1,0 +1,196 @@
+from django.db import models
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+
+class Branch(models.Model):
+    name = models.CharField(max_length=100)
+    location = models.CharField(max_length=255)
+    phone = models.CharField(max_length=15)
+    manager = models.ForeignKey('BranchManagerProfile', on_delete=models.SET_NULL, null=True, related_name="managing_branches")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Branch"
+        verbose_name_plural = "Branches"
+        db_table = "branch"
+        ordering = ['-created_at']
+
+
+# Service Management Models
+class Service(models.Model):
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    duration = models.IntegerField()  # Duration in minutes
+    base_price = models.DecimalField(max_digits=10, decimal_places=2)  # Default price
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Service"
+        verbose_name_plural = "Services"
+        db_table = "service"
+
+
+class BranchService(models.Model):
+    service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="branch_services")
+    branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="services")
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.service.name} at {self.branch.name}"
+
+    class Meta:
+        verbose_name = "Branch Service"
+        verbose_name_plural = "Branch Services"
+        db_table = "branch_service"
+
+
+# Profile Models for Extended User Roles
+class BranchManagerProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="branch_manager_profile")
+    branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='managers')
+    experience_years = models.IntegerField(null=True, blank=True)
+    certifications = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"Branch Manager Profile: {self.user.get_full_name()}"
+
+    class Meta:
+        verbose_name = "Branch Manager Profile"
+        verbose_name_plural = "Branch Manager Profiles"
+
+
+class SecretaryProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="secretary_profile")
+    assigned_branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='secretaries')
+    office_hours = models.CharField(max_length=50, blank=True)
+    notes = models.TextField(blank=True)
+
+    def __str__(self):
+        return f"Secretary Profile: {self.user.get_full_name()}"
+
+    class Meta:
+        verbose_name = "Secretary Profile"
+        verbose_name_plural = "Secretary Profiles"
+
+
+class BarberProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="barber_profile")
+    experience_level = models.CharField(max_length=50, choices=[('junior', 'Junior'), ('senior', 'Senior'), ('master', 'Master')])
+    specialities = models.TextField(blank=True)
+    available = models.BooleanField(default=True)
+    hire_date = models.DateField(null=True, blank=True)
+
+    def __str__(self):
+        return f"Barber Profile: {self.user.get_full_name()}"
+
+    class Meta:
+        verbose_name = "Barber Profile"
+        verbose_name_plural = "Barber Profiles"
+
+
+class CustomerProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="customer_profile")
+    address = models.CharField(max_length=255, blank=True)
+    loyalty_points = models.IntegerField(default=0)
+    preferred_stylist = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, limit_choices_to={'role': 'barber'}, related_name='preferred_customers')
+
+    def __str__(self):
+        return f"Customer Profile: {self.user.get_full_name()}"
+
+    class Meta:
+        verbose_name = "Customer Profile"
+        verbose_name_plural = "Customer Profiles"
+
+
+
+# Appointment Booking Models
+class Appointment(models.Model):
+    customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='appointments')
+    barber = models.ForeignKey('BarberProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='appointments')
+    branch = models.ForeignKey('Branch', on_delete=models.CASCADE, related_name='appointments')
+    service = models.ForeignKey('Service', on_delete=models.CASCADE, related_name='appointments')
+    appointment_time = models.DateTimeField()
+    status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('completed', 'Completed'), ('cancelled', 'Cancelled')], default='pending')
+
+    def __str__(self):
+        return f"Appointment for {self.customer.user.get_full_name()} with {self.barber.user.get_full_name()} at {self.branch.name} on {self.appointment_time}"
+
+    class Meta:
+        verbose_name = "Appointment"
+        verbose_name_plural = "Appointments"
+        db_table = "appointment"
+
+
+# Payroll Management Models
+class Payroll(models.Model):
+    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='payrolls')
+    total_earnings = models.DecimalField(max_digits=10, decimal_places=2)
+    period_start = models.DateField()
+    period_end = models.DateField()
+    generated_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Payroll for {self.barber.user.get_full_name()} from {self.period_start} to {self.period_end}"
+
+    class Meta:
+        verbose_name = "Payroll"
+        verbose_name_plural = "Payrolls"
+        db_table = "payroll"
+
+# Leave Management Models
+class LeaveRequest(models.Model):
+    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='leave_requests')
+    start_date = models.DateField()
+    end_date = models.DateField()
+    status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('approved', 'Approved'), ('denied', 'Denied')], default='pending')
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Leave request by {self.barber.user.get_full_name()} from {self.start_date} to {self.end_date}"
+
+    class Meta:
+        verbose_name = "Leave Request"
+        verbose_name_plural = "Leave Requests"
+        db_table = "leave_request"
+
+
+# Reviews and Ratings Models
+class Review(models.Model):
+    customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='reviews')
+    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='reviews')
+    rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)])  # 1 to 5 stars
+    comments = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Review by {self.customer.user.get_full_name()} for {self.barber.user.get_full_name()} - {self.rating} stars"
+
+    class Meta:
+        verbose_name = "Review"
+        verbose_name_plural = "Reviews"
+        db_table = "review"
+
+
+# Payment Records Models
+class Payment(models.Model):
+    appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE, related_name='payment')
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_method = models.CharField(max_length=20, choices=[('online', 'Online'), ('cash', 'Cash')], default='cash')
+    payment_status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('paid', 'Paid')], default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Payment of {self.amount} for {self.appointment}"
+
+    class Meta:
+        verbose_name = "Payment"
+        verbose_name_plural = "Payments"
+        db_table = "payment"

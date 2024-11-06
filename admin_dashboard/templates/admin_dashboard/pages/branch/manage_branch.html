@@ -1,0 +1,122 @@
+{% extends '../../base.html' %} {% load static %}
+<!--  -->
+{% block pagetitle %}Manage Branch{% endblock %}
+<!--  -->
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-3">
+        <div
+          class="nav flex-column nav-pills text-center"
+          id="v-pills-tab"
+          role="tablist"
+          aria-orientation="vertical"
+        >
+          <a
+            class="nav-link mb-2 active"
+            id="v-pills-overview-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-overview"
+            role="tab"
+            aria-controls="v-pills-overview"
+            aria-selected="true"
+            >Branch Overview</a
+          >
+          <a
+            class="nav-link mb-2"
+            id="v-pills-services-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-services"
+            role="tab"
+            aria-controls="v-pills-services"
+            aria-selected="false"
+            >Services</a
+          >
+          <a
+            class="nav-link mb-2"
+            id="v-pills-managers-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-managers"
+            role="tab"
+            aria-controls="v-pills-managers"
+            aria-selected="false"
+            >Managers</a
+          >
+          <a
+            class="nav-link mb-2"
+            id="v-pills-stylists-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-stylists"
+            role="tab"
+            aria-controls="v-pills-stylists"
+            aria-selected="false"
+            >Stylists</a
+          >
+          <a
+            class="nav-link"
+            id="v-pills-leave-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-leave"
+            role="tab"
+            aria-controls="v-pills-leave"
+            aria-selected="false"
+            >Leave Request</a
+          >
+        </div>
+      </div>
+      <!-- end col -->
+      <div class="col-md-9">
+        <div
+          class="tab-content text-muted mt-4 mt-md-0"
+          id="v-pills-tabContent"
+        >
+          <div
+            class="tab-pane fade show active"
+            id="v-pills-overview"
+            role="tabpanel"
+            aria-labelledby="v-pills-overview-tab"
+          >
+            {% include './tabs/branch_overview.html' %}
+          </div>
+          <div
+            class="tab-pane fade"
+            id="v-pills-services"
+            role="tabpanel"
+            aria-labelledby="v-pills-services-tab"
+          >
+            {% include './tabs/branch_services.html' %}
+          </div>
+          <div
+            class="tab-pane fade"
+            id="v-pills-managers"
+            role="tabpanel"
+            aria-labelledby="v-pills-managers-tab"
+          >
+            {% include './tabs/branch_managers.html' %}
+          </div>
+          <div
+            class="tab-pane fade"
+            id="v-pills-stylists"
+            role="tabpanel"
+            aria-labelledby="v-pills-stylists-tab"
+          >
+            {% include './tabs/branch_stylists.html' %}
+          </div>
+          <div
+            class="tab-pane fade"
+            id="v-pills-leave"
+            role="tabpanel"
+            aria-labelledby="v-pills-leave-tab"
+          >
+            {% include './tabs/branch_leave_requests.html' %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+<!--  -->
+{% block pageScripts %} {% endblock pageScripts %}

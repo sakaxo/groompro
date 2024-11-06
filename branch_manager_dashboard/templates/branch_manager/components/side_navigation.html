@@ -1,0 +1,99 @@
+<div class="app-menu navbar-menu">
+  <!-- LOGO -->
+  <div class="navbar-brand-box">
+    <button
+      type="button"
+      class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+      id="vertical-hover"
+    >
+      <i class="ri-record-circle-line"></i>
+    </button>
+  </div>
+
+  <div id="scrollbar">
+    <div class="container-fluid">
+      <div id="two-column-menu"></div>
+      <ul class="navbar-nav" id="navbar-nav">
+        <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+
+        <!-- Branch Manager Dashboard Overview -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:dashboard' %}"
+          >
+            <i class="ri-dashboard-2-line"></i>
+            <span data-key="t-dashboard">Dashboard Overview</span>
+          </a>
+        </li>
+
+        <!-- Manage Stylists -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:stylists' %}"
+          >
+            <i class="ri-scissors-2-line"></i>
+            <span data-key="t-manage-stylists">Manage Stylists</span>
+          </a>
+        </li>
+
+        <!-- Appointments Management -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:appointments' %}"
+          >
+            <i class="ri-calendar-line"></i>
+            <span data-key="t-appointments">Appointments</span>
+          </a>
+        </li>
+
+        <!-- Service Management -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:services' %}"
+          >
+            <i class="ri-tools-line"></i>
+            <span data-key="t-service-management">Service Management</span>
+          </a>
+        </li>
+
+        <!-- Payroll -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:payroll' %}"
+          >
+            <i class="ri-money-dollar-box-line"></i>
+            <span data-key="t-payroll">Payroll</span>
+          </a>
+        </li>
+
+        <!-- Reports -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:reports' %}"
+          >
+            <i class="ri-file-chart-line"></i>
+            <span data-key="t-reports">Reports</span>
+          </a>
+        </li>
+
+        <!-- Settings -->
+        <li class="nav-item">
+          <a
+            class="nav-link menu-link"
+            href="{% url 'branch_manager:settings' %}"
+          >
+            <i class="ri-settings-2-line"></i>
+            <span data-key="t-settings">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sidebar-background"></div>
+</div>
