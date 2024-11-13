@@ -1,10 +1,12 @@
 from django.db import models
 from django.contrib.auth import get_user_model
+import uuid
 
 User = get_user_model()
 
 
 class Branch(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100)
     location = models.CharField(max_length=255)
     phone = models.CharField(max_length=15)
@@ -23,10 +25,15 @@ class Branch(models.Model):
 
 # Service Management Models
 class Service(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     duration = models.IntegerField()  # Duration in minutes
     base_price = models.DecimalField(max_digits=10, decimal_places=2)  # Default price
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
 
     def __str__(self):
         return self.name
@@ -35,9 +42,13 @@ class Service(models.Model):
         verbose_name = "Service"
         verbose_name_plural = "Services"
         db_table = "service"
+        # use both created_at and updated_at fields for ordering
+        ordering = ['-created_at', '-updated_at'] # descending order
 
+        
 
 class BranchService(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="branch_services")
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="services")
     price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -54,6 +65,7 @@ class BranchService(models.Model):
 
 # Profile Models for Extended User Roles
 class BranchManagerProfile(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="branch_manager_profile")
     branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='managers')
     experience_years = models.IntegerField(null=True, blank=True)
@@ -68,6 +80,7 @@ class BranchManagerProfile(models.Model):
 
 
 class SecretaryProfile(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="secretary_profile")
     assigned_branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='secretaries')
     office_hours = models.CharField(max_length=50, blank=True)
@@ -82,6 +95,7 @@ class SecretaryProfile(models.Model):
 
 
 class BarberProfile(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="barber_profile")
     experience_level = models.CharField(max_length=50, choices=[('junior', 'Junior'), ('senior', 'Senior'), ('master', 'Master')])
     specialities = models.TextField(blank=True)
@@ -97,6 +111,7 @@ class BarberProfile(models.Model):
 
 
 class CustomerProfile(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="customer_profile")
     address = models.CharField(max_length=255, blank=True)
     loyalty_points = models.IntegerField(default=0)
@@ -113,6 +128,7 @@ class CustomerProfile(models.Model):
 
 # Appointment Booking Models
 class Appointment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='appointments')
     barber = models.ForeignKey('BarberProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='appointments')
     branch = models.ForeignKey('Branch', on_delete=models.CASCADE, related_name='appointments')
@@ -131,6 +147,7 @@ class Appointment(models.Model):
 
 # Payroll Management Models
 class Payroll(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='payrolls')
     total_earnings = models.DecimalField(max_digits=10, decimal_places=2)
     period_start = models.DateField()
@@ -147,6 +164,7 @@ class Payroll(models.Model):
 
 # Leave Management Models
 class LeaveRequest(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='leave_requests')
     start_date = models.DateField()
     end_date = models.DateField()
@@ -164,6 +182,7 @@ class LeaveRequest(models.Model):
 
 # Reviews and Ratings Models
 class Review(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='reviews')
     barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='reviews')
     rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)])  # 1 to 5 stars
@@ -181,6 +200,7 @@ class Review(models.Model):
 
 # Payment Records Models
 class Payment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE, related_name='payment')
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     payment_method = models.CharField(max_length=20, choices=[('online', 'Online'), ('cash', 'Cash')], default='cash')

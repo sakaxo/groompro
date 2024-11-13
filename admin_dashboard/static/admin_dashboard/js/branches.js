@@ -21,7 +21,7 @@ function fetchBranches(search = "") {
   );
 
   $.ajax({
-    url: getBranchesUrl,
+    url: "/admin-app/api/branches/",
     type: "GET",
     data: {
       search: search,
@@ -41,6 +41,7 @@ function fetchBranches(search = "") {
               <td>${branch.name}</td>
               <td>${branch.location}</td>
               <td>${branch.phone}</td>
+              <td>${branch.created_at}</td>
               <td>
                 <a href="/admin-app/branch/manage/" class="btn btn-sm btn-info">Manage</a>
                 <button class="btn btn-sm btn-primary"  onclick="openBranchModal({ 
@@ -51,7 +52,7 @@ function fetchBranches(search = "") {
                   })">Edit</button>
                 <button class="btn btn-sm btn-danger"  onclick="configureDeleteModal('Branch', '${
                   branch.id
-                }', '/delete/branch/${branch.id}/')">Delete</button>
+                }', '/admin-app/api/branch/delete/')">Delete</button>
               </td>
             </tr>`
           );
@@ -202,6 +203,6 @@ $(document).ready(function () {
   //   handle delete
   $("#deleteRecordBtn").on("click", function (e) {
     e.preventDefault;
-    deleteRecord(deleteBranchUrl, fetchBranches); // deleteBranchUrl is defined in admin_app/base.html template
+    deleteRecord(fetchBranches);
   });
 });

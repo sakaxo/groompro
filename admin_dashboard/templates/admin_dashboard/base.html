@@ -191,7 +191,7 @@
                     Close
                   </button>
 
-                  <form id="deleteForm">
+                  <form id="deleteForm" action="">
                     {% csrf_token %}
                     <input type="hidden" name="record_id" id="deleteRecordId" />
                     <button
@@ -304,12 +304,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- custom js -->
-    <script>
-      // url variables to be accessed by other js files
-      const getBranchesUrl = "{% url 'admin_app:get_branches' %}";
-      const deleteBranchUrl = "{% url 'admin_app:delete_branch' %}";
-    </script>
-
     <script src="{% static 'assets/custom/js/general.js' %}"></script>
     <script src="{% static 'admin_dashboard/js/main.js' %}"></script>
     {% block pageScripts %} {% endblock pageScripts %}

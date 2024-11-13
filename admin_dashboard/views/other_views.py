@@ -13,7 +13,7 @@ from django.db.models import Q
 User = get_user_model()
 
 # Dashboard
-@login_not_required
+# @login_not_required
 def dashboard(request):
     """ Dashboard view """
 
@@ -32,151 +32,6 @@ def dashboard(request):
     }
 
     return render(request, 'admin_dashboard/pages/dashboard.html', context)
-
-
-
-#  ============================== In progess 
-
-def branches(request):
-    """
-    Handles the HTTP request for the branches page.
-
-    Args:
-        request (HttpRequest): The HTTP request object.
-
-    Returns:
-        HttpResponse: The rendered branches page.
-    """
-    return render(request, 'admin_dashboard/pages/branch/branches.html')
-
-def manage_branch(request):
-    return render(request, 'admin_dashboard/pages/branch/manage_branch.html')
-
-@login_not_required
-def get_branches(request):
-    """
-    Retrieve a list of branches, optionally filtered by a search query.
-
-    Args:
-        request (HttpRequest): The HTTP request object containing GET parameters.
-
-    Returns:
-        JsonResponse: A JSON response containing a list of branches. Each branch is represented as a dictionary with the following keys:
-            - id (uuid): The ID of the branch.
-            - name (str): The name of the branch.
-            - location (str): The location of the branch.
-            - phone (str): The phone number of the branch.
-            # - manager (str): The full name of the branch manager (currently commented out).
-
-    The branches can be filtered by a search query that matches the branch name, location, or phone number.
-    """
-    search_query = request.GET.get('search', '')
-
-    branches = Branch.objects.all()
-
-    if search_query:
-        branches = branches.filter(
-            Q(name__icontains=search_query) |
-            Q(location__icontains=search_query) |
-            Q(phone__icontains=search_query)
-        )
-   
-    branches_list = [{
-        'id': branch.id,
-        'name': branch.name,
-        'location': branch.location,
-        'phone': branch.phone,
-        # 'manager': branch.manager.get_full_name()
-    } for branch in branches]
-
-    return JsonResponse({'branches': branches_list})
-
-
-@require_POST
-def create_update_branch(request):
-    """
-    Handles the creation and updating of a branch.
-
-    This view function processes POST requests to either create a new branch or update an existing one.
-    It expects the following POST parameters:
-        - branch_id (optional): The ID of the branch to update. If not provided, a new branch will be created.
-        - name: The name of the branch.
-        - location: The location of the branch.
-        - phone: The phone number of the branch.
-
-    Returns:
-        JsonResponse: A JSON response indicating the success or failure of the operation.
-        - On success: {'success': True, 'message': 'Branch created/updated successfully'}
-        - On failure: {'success': False, 'message': 'Error message'}
-
-    Raises:
-        Exception: If any error occurs during the creation or updating process, a 500 status code is returned with the error message.
-    """
-
-    branch_id = request.POST.get('branch_id')
-    name = request.POST.get('name')
-    location = request.POST.get('location')
-    phone = request.POST.get('phone')
-    # manager_id = request.POST.get('manager_id')
-
-    # Validate data
-    if not name or not location or not phone:
-        return JsonResponse({'success': False, 'message': 'All fields are required'}, status=400)
-
-    try:
-        # Create the branch
-        if branch_id:
-            branch = get_object_or_404(Branch, id=branch_id)
-            branch.name = name
-            branch.location = location
-            branch.phone = phone
-            # branch.manager = manager
-            branch.save()
-            message = 'Branch updated successfully'
-
-        else:
-
-            Branch.objects.create(name=name, location=location, phone=phone)
-        
-            message = 'Branch created successfully'
-            
-        return JsonResponse({'success': True, 'message': message})
-    
-    
-    except Exception as e:
-        return JsonResponse({'success': False, 'message': str(e)}, status=500)
-
-
-
-@require_POST
-def delete_branch(request):
-    """
-    Deletes a branch based on the branch_id provided in the POST request.
-    
-    Args:
-        request (HttpRequest): The HTTP request object containing the POST data.
-
-    Returns:
-        JsonResponse: A JSON response indicating the success or failure of the deletion operation.
-            - If the branch is successfully deleted, returns {'success': True, 'message': 'Branch deleted successfully'}.
-            - If the branch does not exist, returns {'success': False, 'message': 'Branch does not exist'} with a 404 status code.
-            - If an unexpected error occurs, returns {'success': False, 'message': str(e)} with a 500 status code.
-    """
-    branch_id = request.POST.get('record_id')
-
-    try:
-        branch = get_object_or_404(Branch, id=branch_id)
-        branch.delete()
-
-    except Branch.DoesNotExist:
-        return JsonResponse({'success': False, 'message': 'Branch does not exist'}, status=404)
-    
-    except Exception as e:
-        return JsonResponse({'success': False, 'message': str(e)}, status=500)
-
-
-
-    return JsonResponse({'success': True, 'message': 'Branch deleted successfully'})
 
 
 
@@ -247,7 +102,6 @@ def delete_user(request):
         return JsonResponse({'success': False, 'message': str(e)}, status=500)
 
 
-# yet to be implemented 
 
 
 # Add/Edit/Delete Users (without Django forms)
@@ -287,12 +141,6 @@ def edit_user(request, user_id):
     return render(request, 'admin_dashboard/pages/edit_user.html', context)
 
 
-
-
-
-# Manage Services
-def manage_services(request):
-    return render(request, 'admin_dashboard/pages/manage_services.html')
 
 # Appointments Management
 def appointments(request):

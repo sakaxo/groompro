@@ -58,7 +58,7 @@ function configureDeleteModal(recordType, recordId, deleteUrl) {
   $("#deleteRecordModal").modal("show");
 }
 
-function deleteRecord(deleteUrl, callback) {
+function deleteRecord(callback) {
   var btn = $("#deleteRecordModal #deleteRecordBtn");
   var deleting = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Deleting...`;
 
@@ -66,10 +66,9 @@ function deleteRecord(deleteUrl, callback) {
   btn.prop("disabled", true);
   btn.html(deleting);
 
-  // Get the record ID from the hidden input
-  // var recordId = $("#deleteRecordModal #deleteRecordId").val();
-  // form data for validation
   var formData = $("#deleteForm").serialize();
+
+  const deleteUrl = $("#deleteForm").attr("action");
 
   // Send an AJAX request to delete the record
   $.ajax({
@@ -90,11 +89,11 @@ function deleteRecord(deleteUrl, callback) {
       }
     },
 
-    error: function (xhr, status, error) {
+    error: function (error) {
       btn.prop("disabled", false);
       btn.text("Yes, Delete it");
 
-      const errorMessage = xhr.responseJSON.message || "An error occurred";
+      const errorMessage = error.responseJSON.message || "An error occurred";
 
       showNotification(errorMessage, false);
     },
