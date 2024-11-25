@@ -4,13 +4,14 @@ import uuid
 
 User = get_user_model()
 
-
 class Branch(models.Model):
+    """
+    Branch model representing a company branch.
+    """
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100)
     location = models.CharField(max_length=255)
     phone = models.CharField(max_length=15)
-    manager = models.ForeignKey('BranchManagerProfile', on_delete=models.SET_NULL, null=True, related_name="managing_branches")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -23,8 +24,10 @@ class Branch(models.Model):
         ordering = ['-created_at']
 
 
-# Service Management Models
 class Service(models.Model):
+    """
+    Service model representing a service offered.
+    """
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)

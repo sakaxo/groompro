@@ -13,7 +13,7 @@
 >
   <head>
     <meta charset="utf-8" />
-    <title>Eliacos Edu - {% block pagetitle %} {% endblock %}</title>
+    <title>{{site_name}} - {% block pagetitle %} {% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       content="Premium Multipurpose Admin & Dashboard Template"
@@ -104,32 +104,34 @@
                   <span class="d-flex align-items-center">
                     <img
                       class="rounded-circle header-profile-user"
-                      src="{% static 'assets/images/users/avatar-1.jpg' %}"
+                      src="{% static 'assets/images/users/user-dummy-img.jpg' %}"
                       alt="Header Avatar"
                     />
                     <span class="text-start ms-xl-2">
                       <span
                         class="d-none d-xl-inline-block ms-1 fw-medium user-name-text"
-                        >Anna Adame</span
+                        >{{user.get_full_name}}</span
                       >
                       <span
                         class="d-none d-xl-block ms-1 fs-12 user-name-sub-text"
-                        >Founder</span
+                        >{{user.get_user_type_display}}</span
                       >
                     </span>
                   </span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
                   <!-- item-->
-                  <h6 class="dropdown-header">Welcome Anna!</h6>
-                  <a class="dropdown-item" href="pages-profile.html"
+                  <h6 class="dropdown-header">
+                    Welcome {{user.get_short_name}}!
+                  </h6>
+                  <a class="dropdown-item" href="#pages-profile.html"
                     ><i
                       class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"
                     ></i>
-                    <span class="align-middle">Profile</span></a
+                    <span class="align-middle">Profile Settings</span></a
                   >
 
-                  <a class="dropdown-item" href="auth-logout-basic.html"
+                  <a class="dropdown-item" href="{% url 'auth_app:logout' %}"
                     ><i
                       class="mdi mdi-logout text-muted fs-16 align-middle me-1"
                     ></i>

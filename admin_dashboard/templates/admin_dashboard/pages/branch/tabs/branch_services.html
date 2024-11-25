@@ -1,7 +1,30 @@
-<!-- Services List -->
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <a
+      href="javascript:void(0);"
+      class="btn btn-primary"
+      data-bs-toggle="modal"
+      data-bs-target="#manageServicesModal"
+    >
+      <i class="ri-add-fill me-1 align-bottom"></i> Manage Service
+    </a>
+
+    <div class="search-box">
+      <input
+        type="text"
+        class="form-control search"
+        placeholder="Search..."
+        id="searchBranchService"
+      />
+      <i class="ri-search-line search-icon"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Branch Services List -->
 <div class="card">
   <div class="card-body">
-    <h5 class="card-title">Services</h5>
+    <h5 class="card-title">Available Services</h5>
     <div class="table-responsive">
       <table class="table table-nowrap">
         <thead class="table-light">
@@ -43,46 +66,236 @@
   </div>
 </div>
 
-<!-- card -->
-<!-- Services List -->
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title">Services</h5>
-    <div class="row">
-      <!-- Service Card 1 -->
-      <div class="col-md-6 mb-3">
-        <div class="card">
-          <img
-            src="https://picsum.photos/300/200?random=1"
-            class="card-img-top"
-            alt="Haircut"
-          />
-          <div class="card-body">
-            <h5 class="card-title">Haircut</h5>
-            <p class="card-text">Category: Hair</p>
-            <p class="card-text">Duration: 30 mins</p>
-            <p class="card-text">Price: $25</p>
-            <button class="btn btn-primary btn-sm">Edit</button>
-            <button class="btn btn-danger btn-sm">Delete</button>
-          </div>
-        </div>
+<!-- Add/Remove Services Modal -->
+<div
+  class="modal fade"
+  id="manageServicesModal"
+  tabindex="-1"
+  aria-labelledby="manageServicesModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="manageServicesModalLabel">
+          Manage Branch Services
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
       </div>
+      <div class="modal-body">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="serviceTabs" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              id="add-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#addServicesTab"
+              type="button"
+              role="tab"
+              aria-controls="addServicesTab"
+              aria-selected="true"
+            >
+              Add Services
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="remove-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#removeServicesTab"
+              type="button"
+              role="tab"
+              aria-controls="removeServicesTab"
+              aria-selected="false"
+            >
+              Remove Services
+            </button>
+          </li>
+        </ul>
 
-      <!-- Service Card 2 -->
-      <div class="col-md-6 mb-3">
-        <div class="card">
-          <img
-            src="https://picsum.photos/300/200?random=2"
-            class="card-img-top"
-            alt="Manicure"
-          />
-          <div class="card-body">
-            <h5 class="card-title">Manicure</h5>
-            <p class="card-text">Category: Nails</p>
-            <p class="card-text">Duration: 45 mins</p>
-            <p class="card-text">Price: $30</p>
-            <button class="btn btn-primary btn-sm">Edit</button>
-            <button class="btn btn-danger btn-sm">Delete</button>
+        <!-- Tab Content -->
+        <div class="tab-content" id="serviceTabsContent">
+          <!-- Add Services Tab -->
+          <div
+            class="tab-pane fade show active"
+            id="addServicesTab"
+            role="tabpanel"
+            aria-labelledby="add-tab"
+          >
+            <!-- Description -->
+            <p class="text-muted mt-3">
+              Select active global services to add to this branch. You can set
+              branch-specific prices for each selected service.
+            </p>
+            <p class="text-muted">
+              <small
+                >If a branch price is not provided, the service's base price
+                will be used.</small
+              >
+            </p>
+            <div class="mt-3">
+              <input
+                type="text"
+                id="searchAddServices"
+                class="form-control mb-3"
+                placeholder="Search active services..."
+              />
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" id="selectAllAdd" /></th>
+                      <th>Service Name</th>
+                      <th>Duration</th>
+                      <th>Base Price</th>
+                      <th>Branch Price</th>
+                    </tr>
+                  </thead>
+                  <tbody id="addServicesTableBody">
+                    <!-- Placeholder Active Global Services -->
+                    <tr>
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="select-add-service"
+                          data-id="1"
+                        />
+                      </td>
+                      <td>Haircut</td>
+                      <td>30 mins</td>
+                      <td>$20</td>
+                      <td>
+                        <input
+                          type="number"
+                          class="form-control"
+                          placeholder="Leave empty to use $20"
+                        />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="select-add-service"
+                          data-id="2"
+                        />
+                      </td>
+                      <td>Manicure</td>
+                      <td>45 mins</td>
+                      <td>$30</td>
+                      <td>
+                        <input
+                          type="number"
+                          class="form-control"
+                          placeholder="Leave empty to use $30"
+                        />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between">
+                <button
+                  type="button"
+                  class="btn btn-secondary mt-3"
+                  data-bs-dismiss="modal"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-success mt-3"
+                  id="addSelectedServices"
+                >
+                  Add Selected Services
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Remove Services Tab -->
+          <div
+            class="tab-pane fade"
+            id="removeServicesTab"
+            role="tabpanel"
+            aria-labelledby="remove-tab"
+          >
+            <!-- Description -->
+            <p class="text-muted mt-3">
+              View and remove services currently assigned to this branch.
+              Removing a service will make it unavailable for booking at this
+              branch.
+            </p>
+            <div class="mt-3">
+              <input
+                type="text"
+                id="searchRemoveServices"
+                class="form-control mb-3"
+                placeholder="Search branch services..."
+              />
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <thead>
+                    <tr>
+                      <th><input type="checkbox" id="selectAllRemove" /></th>
+                      <th>Service Name</th>
+                      <th>Duration</th>
+                      <th>Branch Price</th>
+                    </tr>
+                  </thead>
+                  <tbody id="removeServicesTableBody">
+                    <!-- Placeholder Branch Services -->
+                    <tr>
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="select-remove-service"
+                          data-id="1"
+                        />
+                      </td>
+                      <td>Haircut</td>
+                      <td>30 mins</td>
+                      <td>$25</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <input
+                          type="checkbox"
+                          class="select-remove-service"
+                          data-id="2"
+                        />
+                      </td>
+                      <td>Manicure</td>
+                      <td>45 mins</td>
+                      <td>$30</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between">
+                <button
+                  type="button"
+                  class="btn btn-secondary mt-3"
+                  data-bs-dismiss="modal"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger mt-3"
+                  id="removeSelectedServices"
+                >
+                  Remove Selected Services
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

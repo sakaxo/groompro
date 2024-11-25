@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from core_app.models import Service, BranchService
+from core_app.models import Service, BranchService, Branch
 from django.http import JsonResponse
 from django.views.decorators.http import  require_POST
 from django.db.models import Q
@@ -97,6 +97,39 @@ def delete_service(request):
 
     return JsonResponse({'success': True, 'message': 'Service deleted successfully'})
 
+
+# def branch_service_list(request):
+#     branch_id = request.GET.get('branch_id')
+#     search_query = request.GET.get('search', '')
+
+#     branch = get_object_or_404(Branch, id=branch_id)
+
+#     services = branch.services.all()
+
+#     services = Service.objects.all()
+
+#     if search_query:
+#         services = services.filter(
+#             Q(name__icontains=search_query) |
+#             Q(duration__icontains=search_query) |
+#             Q(base_price__icontains=search_query)
+
+#         )
+
+#     services_list = [
+#         {
+#             'id': service.id,
+#             'name': service.name,
+#             'description': service.description,
+#             'duration': service.duration,
+#             'base_price': service.base_price,
+#             'created_at': service.created_at.strftime('%d-%m-%Y'),
+#             'updated_at': service.updated_at.strftime('%d-%m-%Y')
+#         }
+
+#         for service in services
+#     ]
+#     return JsonResponse({'services': services_list})
 
 # # BranchService Views
 

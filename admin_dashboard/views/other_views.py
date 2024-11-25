@@ -18,7 +18,7 @@ def dashboard(request):
     """ Dashboard view """
 
     total_users = CustomUser.objects.count()
-    total_stylists = CustomUser.objects.filter(role='barber').count()
+    total_stylists = CustomUser.objects.count()
     total_branches = Branch.objects.count()
     total_services = Service.objects.count()
     total_appointments = Appointment.objects.count()
@@ -60,7 +60,7 @@ def get_users_by_role(request):
         return JsonResponse({'error': 'Role parameter is required'}, status=400)
 
     # Filter users by role and search query
-    users = User.objects.filter(role=role).filter(
+    users = User.objects.filter(
         Q(first_name__icontains=search) |
         Q(last_name__icontains=search) |
         Q(email__icontains=search)
@@ -72,7 +72,7 @@ def get_users_by_role(request):
         'first_name': user.first_name,
         'last_name': user.last_name,
         'email': user.email,
-        'role': user.get_role_display(),  # Human-readable role
+        # 'role': user.get_role_display(),  # Human-readable role
         'is_active': user.is_active
     } for user in users]
 
@@ -113,7 +113,7 @@ def add_user(request):
         role = request.POST.get('role')
         password = request.POST.get('password')
 
-        user = User(first_name=first_name, last_name=last_name, email=email, role=role)
+        user = User(first_name=first_name, last_name=last_name, email=email)
         user.set_password(password)
         user.save()
 
@@ -128,7 +128,7 @@ def edit_user(request, user_id):
         user.first_name = request.POST.get('first_name')
         user.last_name = request.POST.get('last_name')
         user.email = request.POST.get('email')
-        user.role = request.POST.get('role')
+        # user.role = request.POST.get('role')
 
         if request.POST.get('password'):
             user.set_password(request.POST.get('password'))

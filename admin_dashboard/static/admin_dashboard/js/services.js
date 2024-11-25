@@ -30,7 +30,7 @@ function fetchServices(search = "") {
       table.empty();
       if (data.length == 0) {
         table.append(
-          `<tr><td colspan="5" class="text-center">No Services Found</td></tr>`
+          `<tr><td colspan="7" class="text-center">No Services Found</td></tr>`
         );
       } else {
         $.each(data, function (index, service) {
@@ -50,7 +50,6 @@ function fetchServices(search = "") {
                 <td>${service.created_at}</td>
                 <td>${service.updated_at}</td>
                 <td>
-                  <a href="#/admin-app/service/manage/" class="btn btn-sm btn-info">Manage</a>
                   <button 
                     class="btn btn-sm btn-primary" 
                     onclick="openServiceModal({

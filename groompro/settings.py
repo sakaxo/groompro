@@ -58,10 +58,29 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    # 'login_required.middleware.LoginRequiredMiddleware',
+    'login_required.middleware.LoginRequiredMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+LOGIN_URL = '/auth/login/'  
+
+LOGIN_REQUIRED_IGNORE_VIEW_NAMES = [
+    'web_site:home',
+    # 'auth_app:login',
+    # 'auth_app:sign_up',
+    # 'auth_app:password_reset',
+    # 'auth_app:create_password',
+    # 'auth_app:logout',
+]
+
+LOGIN_REQUIRED_IGNORE_PATHS = [
+    '/auth/'
+    # '/static/',
+    # '/media/',
+    # '/accounts/login/',
+]
+
 
 ROOT_URLCONF = 'groompro.urls'
 
@@ -76,6 +95,9 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                # Custom context processors
+                'core_app.context_processors.salon_system_context',
             ],
         },
     },
