@@ -12,8 +12,13 @@ def branches(request):
     return render(request, 'admin_dashboard/pages/branch/branches.html')
 
 
-def manage_branch(request):
-    return render(request, 'admin_dashboard/pages/branch/manage_branch.html')
+def manage_branch(request, slug):
+    branch = get_object_or_404(Branch, slug=slug)
+
+    context = {
+        'branch': branch,
+    }
+    return render(request, 'admin_dashboard/pages/branch/manage_branch.html' , context)
 
 
 def branch_list(request):
@@ -42,6 +47,7 @@ def branch_list(request):
         {
         'id': branch.id,
         'name': branch.name,
+        'slug': branch.slug,
         'location': branch.location,
         'phone': branch.phone,
         'created_at': branch.created_at.strftime('%d-%m-%Y'),

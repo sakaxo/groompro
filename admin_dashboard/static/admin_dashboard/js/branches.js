@@ -11,7 +11,7 @@ function fetchBranches(search = "") {
   table.empty();
   table.append(
     `<tr>
-        <td colspan="5" class="text-center py-3">
+        <td colspan="6" class="text-center py-3">
             <div class="spinner-border text-primary " role="status">
                 <span class="sr-only">Loading...</span>
             </div>
@@ -31,7 +31,7 @@ function fetchBranches(search = "") {
       table.empty();
       if (data.length == 0) {
         table.append(
-          `<tr><td colspan="5" class="text-center">No Branches Found</td></tr>`
+          `<tr><td colspan="6" class="text-center">No Branches Found</td></tr>`
         );
       } else {
         $.each(data, function (index, branch) {
@@ -43,7 +43,9 @@ function fetchBranches(search = "") {
               <td>${branch.phone}</td>
               <td>${branch.created_at}</td>
               <td>
-                <a href="/admin-app/branch/manage/" class="btn btn-sm btn-info">Manage</a>
+                <a href="/admin-app/branchs/${
+                  branch.slug
+                }" class="btn btn-sm btn-info">Manage</a>
                 <button class="btn btn-sm btn-primary"  onclick="openBranchModal({ 
                     id: '${branch.id}', 
                     name: '${branch.name}', 

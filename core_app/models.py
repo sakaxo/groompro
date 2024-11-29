@@ -1,45 +1,65 @@
-from django.db import models
 from django.contrib.auth import get_user_model
+from django.db import models
 import uuid
+
 
 User = get_user_model()
 
 class Branch(models.Model):
     """
-    Branch model representing a company branch.
+    Branch model representing a branch for the barbershop.
     """
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, blank=False, null=False, editable=False)
+
+    name = models.CharField(max_length=100, unique=True)
     location = models.CharField(max_length=255)
     phone = models.CharField(max_length=15)
+    email = models.EmailField(unique=True, null=True)
+    image = models.ImageField(upload_to='branch_images/', blank=True, null=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    is_active = models.BooleanField(default=True)
+
 
     def __str__(self):
         return self.name
+    
+    def get_image_url(self):
+        # return the image url if image is available, else return a placeholder image
+        if self.image:
+            return self.image.url
+        
+        return "https://via.placeholder.com/150"
+        
 
     class Meta:
         verbose_name = "Branch"
         verbose_name_plural = "Branches"
         db_table = "branch"
-        ordering = ['-created_at']
+        ordering = ['-created_at', '-updated_at']
 
 
 class Service(models.Model):
     """
-    Service model representing a service offered.
+    Service model representing a base service the barbershop offers.
     """
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, blank=False, null=True, editable=False)
+    name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
-    duration = models.IntegerField()  # Duration in minutes
+    duration = models.IntegerField(default=30)  # Duration in minutes, default 30 minutes
     base_price = models.DecimalField(max_digits=10, decimal_places=2)  # Default price
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    is_active = models.BooleanField(default=True)
 
 
     def __str__(self):
         return self.name
+    
 
     class Meta:
         verbose_name = "Service"
@@ -51,11 +71,16 @@ class Service(models.Model):
         
 
 class BranchService(models.Model):
+    """ Branch Service model representing a service offered at a specific branch """
+    
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="branch_services")
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="services")
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    is_active = models.BooleanField(default=True)
 
     def __str__(self):
         return f"{self.service.name} at {self.branch.name}"
@@ -64,6 +89,7 @@ class BranchService(models.Model):
         verbose_name = "Branch Service"
         verbose_name_plural = "Branch Services"
         db_table = "branch_service"
+        ordering = ['-created_at', '-updated_at'] # descending order
 
 
 # Profile Models for Extended User Roles

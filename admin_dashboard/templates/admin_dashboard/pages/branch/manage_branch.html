@@ -3,7 +3,7 @@
 {% block pagetitle %}Manage Branch{% endblock %}
 <!--  -->
 {% block content %}
-<div class="card">
+<div class="card" id="branchContainer" data-branch-id="{{ branch.id }}">
   <div class="card-body">
     <div class="row">
       <div class="col-md-3">
@@ -21,7 +21,7 @@
             role="tab"
             aria-controls="v-pills-overview"
             aria-selected="true"
-            >Branch Overview</a
+            >Overview</a
           >
           <a
             class="nav-link mb-2"
@@ -119,4 +119,6 @@
 
 {% endblock %}
 <!--  -->
-{% block pageScripts %} {% endblock pageScripts %}
+{% block pageScripts %}
+<script src="{% static 'admin_dashboard/js/branch_services.js' %}"></script>
+{% endblock pageScripts %}

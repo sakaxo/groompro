@@ -1,93 +1,92 @@
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <a
-      href="javascript:void(0);"
-      class="btn btn-primary"
-      data-bs-toggle="modal"
-      data-bs-target="#manageServicesModal"
-    >
-      <i class="ri-tools-line me-1 align-bottom"></i> Manage Service
-    </a>
+<div class="bg-light container py-3">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <a
+        href="javascript:void(0);"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#manageServicesModal"
+      >
+        <i class="ri-tools-line me-1 align-bottom"></i> Manage Service
+      </a>
 
-    <div class="search-box">
-      <input
-        type="text"
-        class="form-control search"
-        placeholder="Search..."
-        id="searchBranchService"
-      />
-      <i class="ri-search-line search-icon"></i>
+      <div class="search-box">
+        <input
+          type="text"
+          class="form-control search"
+          placeholder="Search..."
+          id="searchBranchService"
+        />
+        <i class="ri-search-line search-icon"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branch Services List -->
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-nowrap">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Service Name</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Base Price</th>
+              <th scope="col">Branch Price</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="BranchServicesTableBody">
+            <tr>
+              <td>1</td>
+              <td>Haircut</td>
+              <td>30 mins</td>
+              <td>$20</td>
+              <td>$25</td>
+              <td>
+                <span class="badge bg-success">Active</span>
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#editServiceModal"
+                >
+                  Edit
+                </button>
+                <button class="btn btn-warning btn-sm">Change Status</button>
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Manicure</td>
+              <td>45 mins</td>
+              <td>$30</td>
+              <td>$30</td>
+              <td>
+                <span class="badge bg-danger">Inactive</span>
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#editServiceModal"
+                >
+                  Edit
+                </button>
+                <button class="btn btn-warning btn-sm">Change Status</button>
+                <button class="btn btn-danger btn-sm">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
-
-<!-- Branch Services List -->
-<!-- Branch Services List -->
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title">Available Services</h5>
-    <div class="table-responsive">
-      <table class="table table-nowrap">
-        <thead class="table-light">
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">Service Name</th>
-            <th scope="col">Duration</th>
-            <th scope="col">Base Price</th>
-            <th scope="col">Branch Price</th>
-            <th scope="col">Status</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="servicesTableBody">
-          <tr>
-            <td>1</td>
-            <td>Haircut</td>
-            <td>30 mins</td>
-            <td>$20</td>
-            <td>$25</td>
-            <td>
-              <span class="badge bg-success">Active</span>
-            </td>
-            <td>
-              <button
-                class="btn btn-primary btn-sm"
-                data-bs-toggle="modal"
-                data-bs-target="#editServiceModal"
-              >
-                Edit
-              </button>
-              <button class="btn btn-warning btn-sm">Change Status</button>
-              <button class="btn btn-danger btn-sm">Delete</button>
-            </td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>Manicure</td>
-            <td>45 mins</td>
-            <td>$30</td>
-            <td>$30</td>
-            <td>
-              <span class="badge bg-danger">Inactive</span>
-            </td>
-            <td>
-              <button
-                class="btn btn-primary btn-sm"
-                data-bs-toggle="modal"
-                data-bs-target="#editServiceModal"
-              >
-                Edit
-              </button>
-              <button class="btn btn-warning btn-sm">Change Status</button>
-              <button class="btn btn-danger btn-sm">Delete</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
 <!-- Edit Service Modal -->
 <div
   class="modal fade"
@@ -183,7 +182,7 @@
   aria-labelledby="manageServicesModalLabel"
   aria-hidden="true"
 >
-  <div class="modal-dialog modal-xl">
+  <div class="modal-dialog modal-dialog-scrollable modal-xl">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="manageServicesModalLabel">
@@ -257,10 +256,12 @@
                 placeholder="Search active services..."
               />
               <div class="table-responsive">
-                <table class="table table-striped">
+                <table class="table table-striped" id="addServiceTabTableBody">
                   <thead>
                     <tr>
-                      <th><input type="checkbox" id="selectAllAdd" /></th>
+                      <th>
+                        <input type="checkbox" id="selectAllAdd" disabled />
+                      </th>
                       <th>Service Name</th>
                       <th>Duration</th>
                       <th>Base Price</th>
@@ -268,45 +269,7 @@
                     </tr>
                   </thead>
                   <tbody id="addServicesTableBody">
-                    <!-- Placeholder Active Global Services -->
-                    <tr>
-                      <td>
-                        <input
-                          type="checkbox"
-                          class="select-add-service"
-                          data-id="1"
-                        />
-                      </td>
-                      <td>Haircut</td>
-                      <td>30 mins</td>
-                      <td>$20</td>
-                      <td>
-                        <input
-                          type="number"
-                          class="form-control"
-                          placeholder="Leave empty to use $20"
-                        />
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <input
-                          type="checkbox"
-                          class="select-add-service"
-                          data-id="2"
-                        />
-                      </td>
-                      <td>Manicure</td>
-                      <td>45 mins</td>
-                      <td>$30</td>
-                      <td>
-                        <input
-                          type="number"
-                          class="form-control"
-                          placeholder="Leave empty to use $30"
-                        />
-                      </td>
-                    </tr>
+                    <!-- Services will be dynamically loaded here -->
                   </tbody>
                 </table>
               </div>
@@ -353,9 +316,12 @@
                 <table class="table table-striped">
                   <thead>
                     <tr>
-                      <th><input type="checkbox" id="selectAllRemove" /></th>
+                      <th>
+                        <input type="checkbox" id="selectAllRemove" disabled />
+                      </th>
                       <th>Service Name</th>
                       <th>Duration</th>
+                      <th>Base Price</th>
                       <th>Branch Price</th>
                     </tr>
                   </thead>
@@ -372,6 +338,7 @@
                       <td>Haircut</td>
                       <td>30 mins</td>
                       <td>$25</td>
+                      <td>$30</td>
                     </tr>
                     <tr>
                       <td>
@@ -384,6 +351,7 @@
                       <td>Manicure</td>
                       <td>45 mins</td>
                       <td>$30</td>
+                      <td>$50</td>
                     </tr>
                   </tbody>
                 </table>
