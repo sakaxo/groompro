@@ -36,8 +36,8 @@
             <th scope="col">Service Name</th>
             <th scope="col">Duration</th>
             <th scope="col">Base Price</th>
-            <th scope="col">Create At</th>
-            <th scope="col">Updated At</th>
+            <th scope="col">Added On</th>
+            <th scope="col">Updated On</th>
 
             <th scope="col">Actions</th>
           </tr>
@@ -97,6 +97,7 @@
               class="form-control"
               id="service-name"
               name="name"
+              placeholder="Enter service name"
             />
           </div>
 
@@ -109,34 +110,45 @@
               id="service-description"
               name="description"
               rows="3"
+              placeholder="Enter description of service."
             ></textarea>
           </div>
 
           <div class="mb-3">
-            <label for="service-duration" class="form-label"
-              >Duration (in minutes) <span class="text-danger">*</span></label
-            >
-            <input
-              type="number"
-              class="form-control"
-              id="service-duration"
-              name="duration"
-              min="1"
-            />
+            <label for="service-duration" class="form-label">
+              Duration <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <input
+                type="number"
+                class="form-control"
+                id="service-duration"
+                name="duration"
+                min="1"
+                placeholder="Enter duration"
+              />
+              <span class="input-group-text">minutes</span>
+            </div>
           </div>
 
           <div class="mb-3">
-            <label for="service-base-price" class="form-label"
-              >Base Price ($)<span class="text-danger">*</span></label
-            >
-            <input
-              type="number"
-              class="form-control"
-              id="service-base-price"
-              name="base_price"
-              step="0.01"
-              min="0"
-            />
+            <label for="service-base-price" class="form-label">
+              Base Price <span class="text-danger">*</span>
+            </label>
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="base-price-addon">$</span>
+              <input
+                type="number"
+                class="form-control"
+                id="service-base-price"
+                name="base_price"
+                step="0.01"
+                min="0"
+                aria-label="Base Price"
+                aria-describedby="base-price-addon"
+                placeholder="Enter base price"
+              />
+            </div>
           </div>
 
           <button type="submit" class="btn btn-primary" id="serviceModalSubmit">

@@ -50,7 +50,8 @@ def branch_list(request):
         'slug': branch.slug,
         'location': branch.location,
         'phone': branch.phone,
-        'created_at': branch.created_at.strftime('%d-%m-%Y'),
+        'email': branch.email,
+        'created_at': branch.created_at.strftime('%b %d, %Y'),
         } 
 
         for branch in branches
@@ -78,9 +79,10 @@ def create_update_branch(request):
     name = request.POST.get('name')
     location = request.POST.get('location')
     phone = request.POST.get('phone')
+    email = request.POST.get('email')
 
     # Validate data
-    if not name or not location or not phone:
+    if not name or not location or not phone or not email:
         return JsonResponse({'success': False, 'message': 'All fields are required'}, status=400)
 
     try:
@@ -90,12 +92,14 @@ def create_update_branch(request):
             branch.name = name
             branch.location = location
             branch.phone = phone
+            branch.email = email
             branch.save()
+
             message = 'Branch updated successfully'
 
         else:
 
-            Branch.objects.create(name=name, location=location, phone=phone)
+            Branch.objects.create(name=name, location=location, phone=phone, email=email)
         
             message = 'Branch created successfully'
             

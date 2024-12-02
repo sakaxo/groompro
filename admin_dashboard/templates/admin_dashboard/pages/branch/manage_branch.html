@@ -3,7 +3,13 @@
 {% block pagetitle %}Manage Branch{% endblock %}
 <!--  -->
 {% block content %}
-<div class="card" id="branchContainer" data-branch-id="{{ branch.id }}">
+<div
+  class="card"
+  id="branchContainer"
+  data-branch-id="{{ branch.id }}"
+  data-unassociated-services-url="{% url 'admin_app:get_unassociated_services_for_branch' branch.id %}"
+  data-branch-services-url="{% url 'admin_app:get_branch_services' branch.id %}"
+>
   <div class="card-body">
     <div class="row">
       <div class="col-md-3">

@@ -16,12 +16,12 @@ urlpatterns = [
   # base Services management
   path('services/', service_views.manage_services, name='services'),
   path('api/services/', service_views.service_list, name='service_list'),
-  path('api/services/branch-not-have/<uuid:branch_id>/', service_views.get_base_services_branch_not_have, name='get_base_services_branch_not_have'),
   path('api/service/create-update/', service_views.create_update_service, name='create_update_service'),
   path('api/service/delete/', service_views.delete_base_service, name='delete_base_service'),
 
   # branch services
-  path('api/branch/services/', service_views.branchservice_list, name='branchservice_list'),
+  path('api/services/branch-not-have/<uuid:branch_id>/', service_views.get_unassociated_services_for_branch, name='get_unassociated_services_for_branch'),
+  path('api/branch/services/<uuid:branch_id>/', service_views.get_branch_services, name='get_branch_services'),
   path('api/branch-services/add/', service_views.add_branch_services, name='add_branch_services'),
   path('api/branch-services/remove/', service_views.remove_branch_services, name='remove_branch_services'),
 

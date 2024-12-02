@@ -1,6 +1,7 @@
-function fetchBranchAvailableServices(search = "") {
+function loadBranchServicesForDisplay(search = "") {
   var table = $("#BranchServicesTableBody");
-  const branchId = $("#branchContainer").data("branch-id");
+  const url = $("#branchContainer").data("branch-services-url");
+  // const counterElement = $("#branchOverviewTotalServicesCounter");
 
   table.empty();
   table.append(
@@ -15,11 +16,10 @@ function fetchBranchAvailableServices(search = "") {
   );
 
   $.ajax({
-    url: "/admin-app/api/branch/services/",
+    url: url,
     type: "GET",
     data: {
       search: search,
-      branch_id: branchId,
     },
 
     success: function (response) {
@@ -45,8 +45,8 @@ function fetchBranchAvailableServices(search = "") {
                   <td>${index + 1}</td>
                   <td>${service.name}</td>
                   <td>${service.duration} minutes</td>
-                  <td>$ ${service.base_price}</td>
-                  <td>$ ${service.branch_price}</td>
+                  <td>$${service.base_price}</td>
+                  <td>$${service.branch_price}</td>
                   <td>${
                     service.status
                       ? `<span class="badge bg-success">Active</span>`
@@ -67,12 +67,27 @@ function fetchBranchAvailableServices(search = "") {
         });
       }
     },
+
+    error: function (error) {
+      console.log("Error: ", error);
+      table.empty();
+      table.append(
+        `<tr>
+            <td colspan="7" class="text-center text-danger">Failed to load services. Please try again.</td>
+        </tr>
+        `
+      );
+    },
   });
 }
 
-function fetchRemoveBranchServices(search = "") {
-  var table = $("#removeServicesTableBody");
-  const branchId = $("#branchContainer").data("branch-id");
+// State to track selected service IDs
+let selectedRemoveServiceIds = new Set();
+let selectedAddServiceIds = new Set();
+
+function loadBranchServicesForRemoval(search = "") {
+  const table = $("#removeServicesTableBody");
+  const url = $("#branchContainer").data("branch-services-url");
 
   table.empty();
   table.append(
@@ -86,23 +101,24 @@ function fetchRemoveBranchServices(search = "") {
   );
 
   $.ajax({
-    url: "/admin-app/api/branch/services/",
+    url: url,
     type: "GET",
-    data: {
-      search: search,
-      branch_id: branchId,
-    },
+    data: { search: search },
 
     success: function (response) {
-      var data = response.services;
+      const data = response.services;
 
       table.empty();
-      if (data.length == 0) {
+      if (data.length === 0) {
         table.append(
           `<tr><td colspan="5" class="text-center">No Services Found</td></tr>`
         );
       } else {
         $.each(data, function (index, service) {
+          const isChecked = selectedRemoveServiceIds.has(service.id)
+            ? "checked"
+            : "";
+
           table.append(
             `<tr>
                   <td>
@@ -110,26 +126,44 @@ function fetchRemoveBranchServices(search = "") {
                       type="checkbox" 
                       class="select-remove-service" 
                       data-id="${service.id}" 
+                      ${isChecked} 
                     />
                   </td>
                   <td>${service.name}</td>
                   <td>${service.duration} minutes</td>
-                  <td>$ ${service.base_price}</td>
-                  <td>$ ${service.branch_price}</td>
+                  <td>$${service.base_price}</td>
+                  <td>$${service.branch_price}</td>
                 </tr>`
           );
         });
 
-        // Enable "Select All" checkbox if there are services
-        $("#selectAllRemove").prop("disabled", data.length === 0);
+        // Update state when checkboxes are clicked
+        $(".select-remove-service").on("change", function () {
+          const serviceId = $(this).data("id");
+          if ($(this).is(":checked")) {
+            selectedRemoveServiceIds.add(serviceId);
+          } else {
+            selectedRemoveServiceIds.delete(serviceId);
+          }
+        });
       }
+    },
+
+    error: function (error) {
+      console.log("Error: ", error);
+      table.empty();
+      table.append(
+        `<tr>
+            <td colspan="5" class="text-center text-danger">Failed to load services. Please try again.</td>
+        </tr>`
+      );
     },
   });
 }
 
-function fetchBaseServicesNotInBranch(search = "") {
-  const branchId = $("#branchContainer").data("branch-id");
-  const table = $("#addServicesTableBody"); // Target the table body
+function loadUnassociatedServicesForAddition(search = "") {
+  const url = $("#branchContainer").data("unassociated-services-url");
+  const table = $("#addServicesTableBody");
   table.empty();
 
   // Show loading spinner
@@ -143,60 +177,65 @@ function fetchBaseServicesNotInBranch(search = "") {
     </tr>
   `);
 
-  // AJAX call to fetch services
   $.ajax({
-    url: `/admin-app/api/services/branch-not-have/${branchId}/`,
+    url: url,
     type: "GET",
     data: { search: search },
+
     success: function (response) {
       const data = response.services;
-      table.empty(); // Clear loading state
 
+      table.empty();
       if (data.length === 0) {
-        // No services found
         table.append(`
           <tr>
             <td colspan="5" class="text-center">No Services Found</td>
           </tr>
         `);
       } else {
-        // Populate table with fetched services
         $.each(data, function (index, service) {
-          const serviceInfo = {
-            id: service.id,
-            name: service.name,
-            duration: service.duration,
-            base_price: service.base_price,
-          };
+          const isChecked = selectedAddServiceIds.has(service.id)
+            ? "checked"
+            : "";
 
-          // Append rows to the table
           table.append(`
             <tr>
               <td>
                 <input 
                   type="checkbox" 
                   class="select-add-service" 
-                  data-id="${serviceInfo.id}" 
+                  data-id="${service.id}" 
+                  ${isChecked} 
                 />
               </td>
-              <td>${serviceInfo.name}</td>
-              <td>${serviceInfo.duration} minutes</td>
-              <td>$${serviceInfo.base_price}</td>
+              <td>${service.name}</td>
+              <td>${service.duration} minutes</td>
+              <td>$${service.base_price}</td>
               <td>
                 <input 
                   type="number" 
                   class="form-control" 
-                  placeholder="Leave empty to use $${serviceInfo.base_price}" 
-                  data-id="${serviceInfo.id}" 
+                  placeholder="Leave empty to use $${service.base_price}" 
+                  data-id="${service.id}" 
                 />
               </td>
             </tr>
           `);
         });
+
+        // Update state when checkboxes are clicked
+        $(".select-add-service").on("change", function () {
+          const serviceId = $(this).data("id");
+          if ($(this).is(":checked")) {
+            selectedAddServiceIds.add(serviceId);
+          } else {
+            selectedAddServiceIds.delete(serviceId);
+          }
+        });
       }
     },
+
     error: function () {
-      // Handle errors
       table.empty();
       table.append(`
         <tr>
@@ -255,23 +294,23 @@ function handleServiceSelectionAndSave() {
     $.ajax({
       url: "/admin-app/api/branch-services/add/",
       type: "POST",
-      headers: { "X-CSRFToken": "{{ csrf_token }}" },
 
       data: data,
 
       success: function (response) {
         saveBtn.prop("disabled", false).html("Add Selected Services");
-        $("#manageServicesModal").modal("hide"); // Close the modal
         // Refresh the services table
-        fetchBranchAvailableServices(); // Refresh the branch services table
-        fetchBaseServicesNotInBranch(); // Refresh the base servicees table
-        showNotification("Services added successfully.", true);
+        loadBranchServicesForDisplay(); // Refresh the branch services table
+        loadUnassociatedServicesForAddition(); // Refresh the base services table
+        loadBranchServicesForRemoval(); // Refresh the removable services table
+        showNotification(response.message, true);
       },
 
       error: function (error) {
         console.log("Error: ", error);
         saveBtn.prop("disabled", false).html("Add Selected Services");
-        alert("Failed to add services. Please try again.");
+        const err = error.responseJSON.message || "An unknown error occurred.";
+        alert(`Failed to add services: ${err}`);
       },
     });
   }
@@ -322,23 +361,25 @@ function handleServiceRemovalAndSave() {
     $.ajax({
       url: "/admin-app/api/branch-services/remove/",
       type: "POST",
-      headers: { "X-CSRFToken": "{{ csrf_token }}" },
 
       data: data,
 
       success: function (response) {
         removeBtn.prop("disabled", false).html("Remove Selected Services");
-        $("#manageServicesModal").modal("hide"); // Close the modal
+        // $("#manageServicesModal").modal("hide"); // Close the modal
         // Refresh the services table
-        fetchBranchAvailableServices(); // Refresh the branch services table
-        fetchRemoveBranchServices(); // Refresh the removable services table
-        showNotification("Services removed successfully.", true);
+        loadBranchServicesForDisplay(); // Refresh the branch services table
+        loadBranchServicesForRemoval(); // Refresh the removable services table
+        loadUnassociatedServicesForAddition(); // Refresh the base services table
+
+        showNotification(response.message, true);
       },
 
       error: function (error) {
         console.log("Error: ", error);
         removeBtn.prop("disabled", false).html("Remove Selected Services");
-        alert("Failed to remove services. Please try again.");
+        const err = error.responseJSON.message || "An unknown error occurred.";
+        alert(err);
       },
     });
   }
@@ -361,23 +402,23 @@ function openServiceModal(serviceInfo) {
 // document ready
 $(document).ready(function () {
   // Fetch base services on page load
-  fetchBaseServicesNotInBranch();
-  $("#searchAddServices").on("input", function () {
+  loadUnassociatedServicesForAddition();
+  $("#searchAddServices").on("keyup", function () {
     const searchQuery = $(this).val();
-    fetchServices(searchQuery);
+    loadUnassociatedServicesForAddition(searchQuery);
   });
 
-  fetchRemoveBranchServices();
-  $("#searchRemoveServices").on("input", function () {
+  loadBranchServicesForRemoval();
+  $("#searchRemoveServices").on("keyup", function () {
     const searchQuery = $(this).val();
-    fetchRemoveBranchServices(searchQuery);
+    loadBranchServicesForRemoval(searchQuery);
   });
 
   // Fetch branch services on page load
-  fetchBranchAvailableServices();
-  $("#searchBranchService").on("input", function () {
+  loadBranchServicesForDisplay();
+  $("#searchBranchService").on("keyup", function () {
     const searchQuery = $(this).val();
-    fetchBranchAvailableServices(searchQuery);
+    loadBranchServicesForDisplay(searchQuery);
   });
 
   // Handle service selection and save

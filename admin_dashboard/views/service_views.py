@@ -15,30 +15,8 @@ def manage_services(request):
 
 def service_list(request):
     """
-        Handles the retrieval and filtering of service objects based on a search query.
-
-        Args:
-            request (HttpRequest): The HTTP request object containing GET parameters.
-            
-        Returns:
-            JsonResponse: A JSON response containing a list of services with their details.
-            
-        The JSON response has the following structure:
-            {
-                'services': [
-                    {
-                        'id': uuid,
-                        'name': str,
-                        'description': str,
-                        'duration': str,
-                        'base_price': str,
-                        'created_at': str (formatted as 'dd-mm-yyyy'),
-                        'updated_at': str (formatted as 'dd-mm-yyyy')
-                    },
-                    ...
-                ]
-            }
-        """
+        Retrieve and return a list of services as a JSON response. Optionally filter services by a search query.
+    """
     search_query = request.GET.get('search', '')
 
     services = Service.objects.all()
@@ -58,8 +36,8 @@ def service_list(request):
             'description': service.description,
             'duration': service.duration,
             'base_price': service.base_price,
-            'created_at': service.created_at.strftime('%d %B %Y'),
-            'updated_at': service.updated_at.strftime('%d %B %Y')
+            'created_at': service.created_at.strftime('%b %d, %Y'),
+            'updated_at': service.updated_at.strftime('%b %d, %Y')
         }
 
         for service in services
@@ -123,7 +101,7 @@ def delete_base_service(request):
 
 
 
-def get_base_services_branch_not_have(request, branch_id):
+def get_unassociated_services_for_branch(request, branch_id):
     """
         Handles the retrieval and filtering of service objects that are not assigned to a branch.
     """
@@ -148,8 +126,8 @@ def get_base_services_branch_not_have(request, branch_id):
             'description': service.description,
             'duration': service.duration,
             'base_price': service.base_price,
-            'created_at': service.created_at.strftime('%d %B %Y'),
-            'updated_at': service.updated_at.strftime('%d %B %Y')
+            'created_at': service.created_at.strftime('%b %d, %Y'),
+            'updated_at': service.updated_at.strftime('%b %d, %Y')
         }
 
         for service in services
@@ -157,11 +135,10 @@ def get_base_services_branch_not_have(request, branch_id):
     return JsonResponse({'services': services_list})
 
 
-def branchservice_list(request):
-    branch_id = request.GET.get('branch_id')
+def get_branch_services(request, branch_id):
+    # branch_id = request.GET.get('branch_id')
     search_query = request.GET.get('search', '')
 
-    # branch = Branch.objects.all().first()
     branch = get_object_or_404(Branch, id=branch_id)
 
     branch_services = branch.services.all()
@@ -209,6 +186,7 @@ def add_branch_services(request):
         branch = get_object_or_404(Branch, id=branch_id)
 
         # Process each service
+        count = 0
         for service_data in services:
             service_id = service_data.get("id")
             branch_price = service_data.get("branch_price")
@@ -225,8 +203,9 @@ def add_branch_services(request):
                     "is_active": True,  # Automatically activate the service
                 },
             )
+            count += 1
 
-        return JsonResponse({"success": True, "message": "Services added successfully."})
+        return JsonResponse({"success": True, "message": f"{count} services added successfully."})
 
     except Exception as e:
         return JsonResponse({"success": False, "message": str(e)}, status=400)
@@ -237,31 +216,33 @@ def add_branch_services(request):
 def remove_branch_services(request):
     try:
         branch_id = request.POST.get("branch_id")  
-        services = request.POST.get("services")  # Get services as a JSON string
+        branch_services = request.POST.get("services")  # Get services as a JSON string
 
         if not branch_id:
             return JsonResponse({"success": False, "message": "Branch ID is required."}, status=400)
 
         # Parse the services JSON string into a Python list
-        services = json.loads(services) if services else []
+        branch_services = json.loads(branch_services) if branch_services else []
 
-        print(f"----------------- {services}")
-
-        if not services:
+        if not branch_services:
             return JsonResponse({"success": False, "message": "No services selected for removal."}, status=400)
 
         # Fetch the branch instance
         branch = get_object_or_404(Branch, id=branch_id)
 
         # Process each service ID
-        for service_id in services:
+        deleted_count = 0   
+        for branch_service_id in branch_services:
             # Fetch and delete the branch service instance
-            BranchService.objects.filter(branch=branch, service_id=service_id).delete()
+            deleted_result = BranchService.objects.get(branch=branch, id=branch_service_id).delete()
+            deleted_count += deleted_result[0]  # result[0] gives the number of rows deleted
 
-        return JsonResponse({"success": True, "message": "Selected services removed successfully."})
+        message = f"{deleted_count} services removed successfully." if deleted_count else "No services removed."
+
+        return JsonResponse({"success": True, "message": message})
 
     except Exception as e:
-        return JsonResponse({"success": False, "message": str(e)}, status=400)
+        return JsonResponse({"success": False, "message":f"An unexpected error occured:  {str(e)}"}, status=400)
 
 
 # # BranchService Views

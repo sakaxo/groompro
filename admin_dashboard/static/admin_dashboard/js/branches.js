@@ -40,6 +40,7 @@ function fetchBranches(search = "") {
               <td>${index + 1}</td>
               <td>${branch.name}</td>
               <td>${branch.location}</td>
+              <td>${branch.email}</td>
               <td>${branch.phone}</td>
               <td>${branch.created_at}</td>
               <td>
@@ -50,7 +51,8 @@ function fetchBranches(search = "") {
                     id: '${branch.id}', 
                     name: '${branch.name}', 
                     location: '${branch.location}', 
-                    phone: '${branch.phone}' 
+                    phone: '${branch.phone}',
+                    email: '${branch.email}'
                   })">Edit</button>
                 <button class="btn btn-sm btn-danger"  onclick="configureDeleteModal('Branch', '${
                   branch.id
@@ -85,6 +87,7 @@ function openBranchModal(branch = null) {
     $("#branch-name").val(branch.name);
     $("#branch-location").val(branch.location);
     $("#branch-phone").val(branch.phone);
+    $("#branch-email").val(branch.email);
   } else {
     // Add mode
     $("#branchModalLabel").text("Add Branch");
@@ -95,6 +98,7 @@ function openBranchModal(branch = null) {
     $("#branch-name").val("");
     $("#branch-location").val("");
     $("#branch-phone").val("");
+    $("#branch-email").val("");
   }
 
   // Show the modal
@@ -126,6 +130,7 @@ function createUpdateBranch() {
   var name = $("#branch-name").val();
   var location = $("#branch-location").val();
   var phone = $("#branch-phone").val();
+  var email = $("#branch-email").val();
 
   btn.prop("disabled", true);
   btn.html(id === "" ? saving : updating);
@@ -145,6 +150,11 @@ function createUpdateBranch() {
 
   if (phone === "") {
     $("#branch-phone").addClass("border-danger");
+    isValid = false;
+  }
+
+  if (email === "") {
+    $("#branch-email").addClass("border-danger");
     isValid = false;
   }
 
@@ -180,7 +190,7 @@ function createUpdateBranch() {
       btn.prop("disabled", false);
       btn.text(id === "" ? "Save" : "Update");
 
-      const msg = error.responseJSON.message;
+      const msg = error.responseJSON.message || "An unexpected error occurred";
       showNotification(msg, false);
     },
   });
