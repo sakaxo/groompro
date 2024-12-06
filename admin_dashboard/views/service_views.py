@@ -245,6 +245,25 @@ def remove_branch_services(request):
         return JsonResponse({"success": False, "message":f"An unexpected error occured:  {str(e)}"}, status=400)
 
 
+@require_POST
+def delete_branch_service(request):
+    """ 
+        Delete a branch service instance.
+    """
+    if request.method == "POST":
+        service_id = request.POST.get('record_id')
+        branch_service = get_object_or_404(BranchService, id=service_id)
+
+        result = branch_service.delete()
+        
+        if not result:
+            return JsonResponse({'success': False, 'message': 'An error occurred while deleting the branch service'}, status=500)
+    
+    return JsonResponse({'success': True, 'message': 'Branch service deleted successfully'})
+    
+
+
+
 # # BranchService Views
 
 # def branchservice_list(request):
@@ -280,9 +299,3 @@ def remove_branch_services(request):
 #     return render(request, 'branchservice_form.html', {'form': form})
 
 
-# def branchservice_delete(request, pk):
-#     branch_service = get_object_or_404(BranchService, pk=pk)
-#     if request.method == "POST":
-#         branch_service.delete()
-#         return redirect('branchservice_list')
-#     return render(request, 'branchservice_confirm_delete.html', {'branch_service': branch_service})

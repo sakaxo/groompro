@@ -24,6 +24,7 @@ urlpatterns = [
   path('api/branch/services/<uuid:branch_id>/', service_views.get_branch_services, name='get_branch_services'),
   path('api/branch-services/add/', service_views.add_branch_services, name='add_branch_services'),
   path('api/branch-services/remove/', service_views.remove_branch_services, name='remove_branch_services'),
+  path('api/branch-service/delete/', service_views.delete_branch_service, name='delete_branch_service'),
 
 
     # Service URLs

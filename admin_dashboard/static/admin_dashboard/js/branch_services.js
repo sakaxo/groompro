@@ -1,3 +1,15 @@
+// State to track selected service IDs
+let selectedRemoveServiceIds = new Set();
+let selectedAddServiceIds = new Set();
+
+/**
+ * Loads branch services for display in the table.
+ *
+ * This function fetches branch services from the server and displays them in the table.
+ * It shows a loading spinner while fetching data and handles both success and error responses.
+ *
+ * @param {string} [search=""] - The search query to filter branch services.
+ */
 function loadBranchServicesForDisplay(search = "") {
   var table = $("#BranchServicesTableBody");
   const url = $("#branchContainer").data("branch-services-url");
@@ -6,12 +18,12 @@ function loadBranchServicesForDisplay(search = "") {
   table.empty();
   table.append(
     `<tr>
-            <td colspan="7" class="text-center py-3">
-                <div class="spinner-border text-primary " role="status">
-                    <span class="sr-only">Loading...</span>
-                </div>
-            </td>
-        </tr>
+        <td colspan="7" class="text-center py-3">
+            <div class="spinner-border text-primary " role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </td>
+    </tr>
         `
   );
 
@@ -32,14 +44,6 @@ function loadBranchServicesForDisplay(search = "") {
         );
       } else {
         $.each(data, function (index, service) {
-          let serviceInfo = {
-            id: service.id,
-            name: service.name,
-            duration: service.duration,
-            base_price: service.base_price,
-            branch_price: service.branch_price,
-            status: service.status,
-          };
           table.append(
             `<tr>
                   <td>${index + 1}</td>
@@ -55,12 +59,13 @@ function loadBranchServicesForDisplay(search = "") {
                   <td>
                     <button 
                       class="btn btn-sm btn-primary" 
-                      onclick="openServiceModal(${serviceInfo})" >
+                      data-service='${JSON.stringify(service)}'
+                      onclick="openServiceModal(this)" >
                           Edit
                       </button>
-                    <button class="btn btn-sm btn-danger"  onclick="configureDeleteModal('Service', '${
+                    <button class="btn btn-sm btn-danger"  onclick="configureDeleteModal('Branch Service', '${
                       service.id
-                    }', '/admin-app/api/service/delete/')">Delete</button>
+                    }', '/admin-app/api/branch-service/delete/')">Delete</button>
                   </td>
                 </tr>`
           );
@@ -81,10 +86,12 @@ function loadBranchServicesForDisplay(search = "") {
   });
 }
 
-// State to track selected service IDs
-let selectedRemoveServiceIds = new Set();
-let selectedAddServiceIds = new Set();
-
+/**
+ * Loads branch services for removal and populates the table with the results.
+ * Displays a loading spinner while fetching data and handles errors gracefully.
+ *
+ * @param {string} [search=""] - The search query to filter services.
+ */
 function loadBranchServicesForRemoval(search = "") {
   const table = $("#removeServicesTableBody");
   const url = $("#branchContainer").data("branch-services-url");
@@ -161,6 +168,16 @@ function loadBranchServicesForRemoval(search = "") {
   });
 }
 
+/**
+ * Loads unassociated(branch not have) services for addition to a branch.
+ *
+ * This function fetches unassociated services from the server and populates
+ * the table with the fetched data. It also handles the display of a loading
+ * spinner while the data is being fetched and updates the table based on the
+ * response.
+ *
+ * @param {string} [search=""] - The search query to filter services.
+ */
 function loadUnassociatedServicesForAddition(search = "") {
   const url = $("#branchContainer").data("unassociated-services-url");
   const table = $("#addServicesTableBody");
@@ -246,6 +263,23 @@ function loadUnassociatedServicesForAddition(search = "") {
   });
 }
 
+/**
+ * Handles the selection and saving of services for a branch.
+ *
+ * This function binds a click event to the "Add Selected Services" button,
+ * which, when clicked, collects the selected services, validates the input,
+ * and sends an AJAX POST request to save the selected services for a branch.
+ *
+ * The function performs the following steps:
+ * 1. Disables the save button and shows a loading spinner.
+ * 2. Ensures the branch ID is available.
+ * 3. Collects the selected services and their branch prices.
+ * 4. Validates that at least one service is selected.
+ * 5. Sends an AJAX POST request to save the selected services.
+ * 6. Handles the success and error responses from the server.
+ *
+ * The function also refreshes the services tables and resets the selected service IDs.
+ */
 function handleServiceSelectionAndSave() {
   function saveSelectedServices() {
     const selectedServices = [];
@@ -303,6 +337,10 @@ function handleServiceSelectionAndSave() {
         loadBranchServicesForDisplay(); // Refresh the branch services table
         loadUnassociatedServicesForAddition(); // Refresh the base services table
         loadBranchServicesForRemoval(); // Refresh the removable services table
+
+        // reset selected service IDs
+        selectedAddServiceIds = new Set();
+        selectedRemoveServiceIds = new Set();
         showNotification(response.message, true);
       },
 
@@ -319,6 +357,36 @@ function handleServiceSelectionAndSave() {
   $("#addSelectedServices").on("click", saveSelectedServices);
 }
 
+/**
+ * Handles the removal of selected services and saves the changes.
+ *
+ * This function binds a click event to the "Remove Selected Services" button,
+ * which triggers the removal of services selected by the user. It performs
+ * validation checks, sends an AJAX POST request to remove the services, and
+ * updates the UI based on the response.
+ *
+ * @function handleServiceRemovalAndSave
+ *
+ * @inner
+ * @function removeSelectedServices
+ *
+ * @description
+ * - Disables the "Remove Selected Services" button and shows a loading spinner.
+ * - Ensures the branch ID is available.
+ * - Collects IDs of selected services.
+ * - Validates that at least one service is selected.
+ * - Sends an AJAX POST request to remove the selected services.
+ * - On success, re-enables the button, refreshes the services tables, and shows a notification.
+ * - On error, re-enables the button and shows an error message.
+ *
+ * @param {string} branchId - The ID of the branch.
+ * @param {Array<string>} selectedServices - The IDs of the selected services to be removed.
+ * @param {Object} data - The data to be sent with the AJAX request.
+ * @param {string} data.branch_id - The ID of the branch.
+ * @param {string} data.services - The JSON stringified array of selected service IDs.
+ *
+ * @returns {void}
+ */
 function handleServiceRemovalAndSave() {
   function removeSelectedServices() {
     const selectedServices = [];
@@ -372,6 +440,10 @@ function handleServiceRemovalAndSave() {
         loadBranchServicesForRemoval(); // Refresh the removable services table
         loadUnassociatedServicesForAddition(); // Refresh the base services table
 
+        // reset selected service IDs
+        selectedAddServiceIds = new Set();
+        selectedRemoveServiceIds = new Set();
+
         showNotification(response.message, true);
       },
 
@@ -388,10 +460,20 @@ function handleServiceRemovalAndSave() {
   $("#removeSelectedServices").on("click", removeSelectedServices);
 }
 
-function openServiceModal(serviceInfo) {
+/**
+ * Opens the service modal and populates the form fields with the service data.
+ *
+ * @param {HTMLElement} button - The button element that was clicked to open the modal.
+ * The button should have a data attribute containing the service information.
+ */
+function openServiceModal(button) {
+  // Retrieve the service data from the button's data attribute
+  const serviceInfo = $(button).data("service");
+
+  console.log(serviceInfo); // Debugging to verify the data
+
   // Open the modal
   $("#editServiceModal").modal("show");
-  console.log(serviceInfo);
 
   // Populate the form fields
   $("#serviceId").val(serviceInfo.id);
@@ -399,6 +481,7 @@ function openServiceModal(serviceInfo) {
   $("#editServiceDuration").val(serviceInfo.duration);
   $("#editBranchPrice").val(serviceInfo.branch_price);
 }
+
 // document ready
 $(document).ready(function () {
   // Fetch base services on page load
@@ -426,4 +509,14 @@ $(document).ready(function () {
 
   // Handle service removal and save
   handleServiceRemovalAndSave();
+
+  // Handle delete
+  $("#deleteRecordBtn").on("click", function (e) {
+    e.preventDefault;
+    deleteRecord([
+      loadBranchServicesForDisplay,
+      loadBranchServicesForRemoval,
+      loadUnassociatedServicesForAddition,
+    ]);
+  });
 });
