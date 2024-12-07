@@ -226,7 +226,6 @@ def delete_branch(request):
     except Exception as e:
         return JsonResponse({'success': False, 'message': str(e)}, status=500)
 
-
     return JsonResponse({'success': True, 'message': 'Branch deleted successfully'})
 
 

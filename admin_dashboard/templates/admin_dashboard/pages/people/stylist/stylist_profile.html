@@ -1,0 +1,186 @@
+{% extends 'admin_dashboard/base.html' %} {% load static %}
+<!--  -->
+{% block pagetitle %}Manage Stylists {% endblock %}
+<!--  -->
+{% block content %}
+<div class="container-fluid">
+  <div class="profile-foreground position-relative mx-n4 mt-n4">
+    <div class="profile-wid-bg">
+      <img
+        src="{% static 'assets/images/profile-bg.jpg' %}"
+        alt=""
+        class="profile-wid-img"
+      />
+    </div>
+  </div>
+  <div class="pt-4 mb-4 mb-lg-3 pb-lg-4 profile-wrapper">
+    <div class="row g-4">
+      <!-- Profile Image -->
+      <div class="col-auto">
+        <div class="avatar-lg">
+          <img
+            src="{{ stylist.user.get_profile_pic_url }}"
+            alt="user-img"
+            class="img-thumbnail rounded-circle"
+          />
+        </div>
+      </div>
+
+      <!-- Stylist Details -->
+      <div class="col">
+        <div class="p-2">
+          <h3 class="text-white mb-1">{{ stylist.get_full_name }}</h3>
+
+          <p class="text-white text-opacity-75">
+            <span
+              class="badge {% if stylist.status == 'active' %}bg-success{% elif stylist.status == 'on_leave' %}bg-warning{% else %}bg-danger{% endif %}"
+            >
+              <i
+                class="{% if stylist.status == 'active' %}ri-checkbox-circle-fill{% elif stylist.status == 'on_leave' %}ri-time-line{% else %}ri-close-circle-fill{% endif %} me-1"
+              ></i>
+              {{ stylist.get_status_display }}
+            </span>
+          </p>
+
+          <div class="hstack text-white-50 gap-1">
+            <!-- Address -->
+            <div class="me-2">
+              <i
+                class="ri-map-pin-user-line me-1 text-white text-opacity-75 fs-16 align-middle"
+              ></i
+              >{{ stylist.address|default:"Not Provided" }}
+            </div>
+            <!-- Branch -->
+            <div>
+              <i
+                class="ri-building-line me-1 text-white text-opacity-75 fs-16 align-middle"
+              ></i
+              >{{ stylist.branch.name|default:"Not Assigned" }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics (Completed Appointments & Ratings) -->
+      <div class="col-12 col-lg-auto order-last order-lg-0">
+        <div class="row text text-white-50 text-center">
+          <!-- Completed Appointments -->
+          <div class="col-lg-6 col-4">
+            <div class="p-2">
+              <h4 class="text-white mb-1">
+                {{ stylist.completed_appointments }}
+              </h4>
+              <p class="fs-14 mb-0">Appointments</p>
+            </div>
+          </div>
+          <!-- Ratings -->
+          <div class="col-lg-6 col-4">
+            <div class="p-2">
+              <h4 class="text-white mb-1">
+                {{ stylist.ratings|default:"0.0" }}
+              </h4>
+              <p class="fs-14 mb-0">Rating</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Metrics -->
+    </div>
+    <!-- End Row -->
+  </div>
+
+  <!-- Tabs and Content -->
+  <div class="row">
+    <div class="col-lg-12">
+      <div>
+        <div class="d-flex profile-wrapper">
+          <!-- Nav tabs -->
+          <ul
+            class="nav nav-pills animation-nav profile-nav gap-2 gap-lg-3 flex-grow-1"
+            role="tablist"
+          >
+            <!-- Overview -->
+            <li class="nav-item">
+              <a
+                class="nav-link fs-14 active"
+                data-bs-toggle="tab"
+                href="#overview-tab"
+                role="tab"
+              >
+                <i class="ri-user-3-line d-inline-block d-md-none"></i>
+                <span class="d-none d-md-inline-block">Overview</span>
+              </a>
+            </li>
+
+            <!-- Schedule -->
+            <li class="nav-item">
+              <a
+                class="nav-link fs-14"
+                data-bs-toggle="tab"
+                href="#schedule"
+                role="tab"
+              >
+                <i class="ri-calendar-line d-inline-block d-md-none"></i>
+                <span class="d-none d-md-inline-block">Schedule</span>
+              </a>
+            </li>
+
+            <!-- Appointments -->
+            <li class="nav-item">
+              <a
+                class="nav-link fs-14"
+                data-bs-toggle="tab"
+                href="#appointments"
+                role="tab"
+              >
+                <i class="ri-calendar-check-line d-inline-block d-md-none"></i>
+                <span class="d-none d-md-inline-block">Appointments</span>
+              </a>
+            </li>
+
+            <!-- Documents -->
+            <li class="nav-item">
+              <a
+                class="nav-link fs-14"
+                data-bs-toggle="tab"
+                href="#documents"
+                role="tab"
+              >
+                <i class="ri-folder-4-line d-inline-block d-md-none"></i>
+                <span class="d-none d-md-inline-block">Documents</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tab panes -->
+        <div class="tab-content pt-4 text-muted">
+          <div class="tab-pane active" id="overview-tab" role="tabpanel">
+            {% include './tabs/overview.html' %}
+          </div>
+
+          <div class="tab-pane fade" id="schedule" role="tabpanel">
+            {% include './tabs/schedule.html' %}
+          </div>
+
+          <div class="tab-pane fade" id="appointments" role="tabpanel">
+            {% include './tabs/appointments.html' %}
+          </div>
+
+          <div class="tab-pane fade" id="documents" role="tabpanel">
+            {% include './tabs/documents.html' %}
+          </div>
+        </div>
+        <!-- End tab-content -->
+      </div>
+    </div>
+    <!-- End col -->
+  </div>
+  <!-- End row -->
+</div>
+
+{% endblock %}
+<!--  -->
+{% block pageScripts %}
+<!-- <script src="{% static 'admin_dashboard/js/stylists.js' %}"></script> -->
+{% endblock pageScripts %}

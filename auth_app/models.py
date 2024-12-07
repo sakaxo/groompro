@@ -4,6 +4,7 @@ from django.utils.crypto import get_random_string
 from .managers import CustomUserManager
 from django.db import models
 import uuid
+from django.templatetags.static import static
 
 # Custom User Model
 class CustomUser(AbstractBaseUser, PermissionsMixin):
@@ -33,6 +34,9 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     ], 
     default='',
     )
+
+    profile_pic = models.ImageField(upload_to='profile_pics/', null=True, blank=True)
+
     
     is_active = models.BooleanField(default=True)  # Indicates if the account is active
     date_joined = models.DateTimeField(auto_now_add=True)
@@ -82,6 +86,18 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     def is_fully_verified(self):
         return self.email_verified and self.phone_verified
+    
+
+    def get_profile_pic_url(self):
+        """
+        Returns the URL of the user's profile picture. If no profile picture is available, 
+        it falls back to a static default avatar image.
+        """
+        if self.profile_pic:
+            return self.profile_pic.url
+        # return static("assets/images/users/user-dummy-img.jpg")
+        return "https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
+
 
     class Meta:
         verbose_name = 'User'

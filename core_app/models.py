@@ -139,6 +139,9 @@ class BarberProfile(models.Model):
         verbose_name_plural = "Barber Profiles"
 
 
+    
+
+
 class CustomerProfile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="customer_profile")

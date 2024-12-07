@@ -45,10 +45,6 @@ def manage_managers(request):
     context = {'role': 'branch_manager'}
     return render(request, 'admin_dashboard/pages/manage_people.html', context)
 
-# Manage Stylists
-def manage_stylists(request):
-    context = {'role': 'barber'}
-    return render(request, 'admin_dashboard/pages/manage_people.html', context)
 
 
 @require_GET

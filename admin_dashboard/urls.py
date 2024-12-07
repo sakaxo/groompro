@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import other_views, branch_views , service_views
+from .views import other_views, branch_views , service_views, stylist_views
 
 app_name = 'admin_app'
 
@@ -29,21 +29,12 @@ urlpatterns = [
   path('api/branch-service/edit/<uuid:branch_id>/', service_views.edit_branch_service, name='edit_branch_service'),
 
 
-    # Service URLs
-    # path('services/', views.service_list, name='service_list'),
-    # path('services/<int:pk>/', views.service_detail, name='service_detail'),
-    # path('services/create/', views.service_create, name='service_create'),
-    # path('services/<int:pk>/update/', views.service_update, name='service_update'),
-    # path('services/<int:pk>/delete/', views.service_delete, name='service_delete'),
-
-    # # BranchService URLs
-    # path('branchservices/', views.branchservice_list, name='branchservice_list'),
-    # path('branchservices/<int:pk>/', views.branchservice_detail, name='branchservice_detail'),
-    # path('branchservices/create/', views.branchservice_create, name='branchservice_create'),
-    # path('branchservices/<int:pk>/update/', views.branchservice_update, name='branchservice_update'),
-    # path('branchservices/<int:pk>/delete/', views.branchservice_delete, name='branchservice_delete'),
-
-
+  # Manage Stylists
+  path('stylists/', stylist_views.stylists, name='stylists'),
+  path('stylists/<uuid:stylist_id>/profile/', stylist_views.stylist_profile, name='stylist_profile'),
+  path('api/stylists/', stylist_views.get_stylists, name='get_stylists'),
+  # path('api/stylist/create-update/', stylist_views.create_update_stylist, name='create_update_stylist'),
+  path('api/stylist/delete/', stylist_views.delete_stylist, name='delete_stylist'),
 
 
 
@@ -54,10 +45,7 @@ urlpatterns = [
   
   # Manage Managers
   path('users/managers/', other_views.manage_managers, name='manage_managers'),
-
-  # Manage Stylists
-  path('users/stylists/', other_views.manage_stylists, name='manage_stylists'),
-
+  
   path('api/users/', other_views.get_users_by_role, name='get_users_by_role'),
   path('api/delete-user/', other_views.delete_user, name='delete_user'),
 

@@ -1,0 +1,377 @@
+{% load static %}
+<div class="row">
+  <div class="col-xxl-3">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-5">Complete Your Profile</h5>
+        <div class="progress animated-progress custom-progress progress-label">
+          <div
+            class="progress-bar bg-danger"
+            role="progressbar"
+            style="width: 30%"
+            aria-valuenow="30"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="label">30%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Info</h5>
+        <div class="table-responsive">
+          <table class="table table-borderless mb-0">
+            <tbody>
+              <tr>
+                <th class="ps-0" scope="row">Full Name :</th>
+                <td class="text-muted">{{stylist.get_full_name}}</td>
+              </tr>
+              <tr>
+                <th class="ps-0" scope="row">Mobile :</th>
+                <td class="text-muted">{{stylist.user.phone_number}}</td>
+              </tr>
+              <tr>
+                <th class="ps-0" scope="row">E-mail :</th>
+                <td class="text-muted">{{stylist.user.email}}</td>
+              </tr>
+              <tr>
+                <th class="ps-0" scope="row">Address :</th>
+                <td class="text-muted">
+                  {{stylist.address|default:"Not Provided"}}
+                </td>
+              </tr>
+              <tr>
+                <th class="ps-0" scope="row">Joining Date</th>
+                <td class="text-muted">{{stylist.user.date_joined}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- end card body -->
+    </div>
+    <!-- end card -->
+    <!-- portfolia -->
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Social Media Portfolio</h5>
+        <div class="d-flex flex-wrap gap-2">
+          <!-- prettier-ignore -->
+          {% with stylist.get_social_media_links as social_links %}
+            {% if social_links %} {% for platform, url in social_links.items %}
+          <div>
+            <a href="{{ url }}" target="_blank" class="avatar-xs d-block">
+              <span
+                class="avatar-title rounded-circle fs-16 material-shadow {% if platform == 'Instagram' %}bg-danger{% elif platform == 'Twitter' %}bg-primary{% elif platform == 'TikTok' %}bg-dark{% endif %}"
+              >
+                <i class="ri-{{ platform|lower }}-fill"></i>
+              </span>
+            </a>
+          </div>
+          {% endfor %} {% else %}
+          <p class="text-muted">No social media handles available.</p>
+          {% endif %} {% endwith %}
+        </div>
+      </div>
+    </div>
+
+    <!-- end card -->
+    <!-- specialities  -->
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Specialties</h5>
+        <div class="d-flex flex-wrap gap-2 fs-15">
+          <!-- prettier-ignore -->
+          {% with stylist.get_specialties as specialties %} 
+            {% if specialties %} {% for specialty in specialties %}
+          <a
+            href="javascript:void(0);"
+            class="badge bg-primary-subtle text-primary"
+          >
+            {{ specialty }}
+          </a>
+          {% endfor %} {% else %}
+          <p class="text-muted">No specialties available.</p>
+          {% endif %} {% endwith %}
+        </div>
+      </div>
+      <!-- end card body -->
+    </div>
+  </div>
+  <!--end col-->
+  <div class="col-xxl-9">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Bio</h5>
+        <p>{{stylist.bio|default:"No biography available"}}</p>
+
+        <div class="row">
+          <div class="col-6 col-md-4">
+            <div class="d-flex mt-4">
+              <div class="flex-shrink-0 avatar-xs align-self-center me-3">
+                <div
+                  class="avatar-title bg-light rounded-circle fs-16 text-success material-shadow"
+                >
+                  <i class="ri-building-line"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 overflow-hidden">
+                <p class="mb-1">Branch Name :</p>
+                <h6 class="text-truncate mb-0">
+                  {% if stylist.branch %}
+                  <a href="#"> {{ stylist.branch.name }} </a>
+                  <div class="ps-2">
+                    <small>
+                      <i class="ri-mail-line"></i> {{ stylist.branch.email }}
+                    </small>
+                    <br />
+                    <small>
+                      <i class="ri-phone-line"></i> {{ stylist.branch.phone }}
+                    </small>
+                  </div>
+                  {% else %} Not Assigned {% endif %}
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!--end col-->
+        </div>
+        <!--end row-->
+      </div>
+      <!--end card-body-->
+    </div>
+    <!-- end card -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header align-items-center d-flex">
+            <h4 class="card-title mb-0 me-2">Recent Activity</h4>
+            <div class="flex-shrink-0 ms-auto">
+              <ul
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs border-bottom-0"
+                role="tablist"
+              >
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    data-bs-toggle="tab"
+                    href="#today-tab"
+                    role="tab"
+                  >
+                    Today
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    data-bs-toggle="tab"
+                    href="#weekly-tab"
+                    role="tab"
+                  >
+                    Weekly
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    data-bs-toggle="tab"
+                    href="#monthly-tab"
+                    role="tab"
+                  >
+                    Monthly
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="tab-content text-muted">
+              <!-- Today Tab -->
+              <div class="tab-pane active" id="today-tab" role="tabpanel">
+                <div class="profile-timeline">
+                  <div class="accordion accordion-flush" id="todayAccordion">
+                    <div class="accordion-item border-0">
+                      <div class="accordion-header" id="headingToday1">
+                        <button
+                          class="accordion-button p-2 shadow-none"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseToday1"
+                          aria-expanded="true"
+                          aria-controls="collapseToday1"
+                        >
+                          <div class="d-flex">
+                            <div class="flex-shrink-0">
+                              <img
+                                src="{% static 'assets/images/users/avatar-1.jpg' %}"
+                                alt=""
+                                class="avatar-xs rounded-circle"
+                              />
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                              <h6 class="fs-14 mb-1">
+                                Stylist Completed Appointment
+                              </h6>
+                              <small class="text-muted">2 hours ago</small>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                      <div
+                        id="collapseToday1"
+                        class="accordion-collapse collapse show"
+                        aria-labelledby="headingToday1"
+                        data-bs-parent="#todayAccordion"
+                      >
+                        <div class="accordion-body ms-2 ps-5">
+                          Completed haircut for John Doe at Downtown Branch.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item border-0">
+                      <div class="accordion-header" id="headingToday2">
+                        <button
+                          class="accordion-button p-2 shadow-none"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseToday2"
+                          aria-expanded="false"
+                          aria-controls="collapseToday2"
+                        >
+                          <div class="d-flex">
+                            <div class="flex-shrink-0 avatar-xs">
+                              <div
+                                class="avatar-title bg-light text-success rounded-circle"
+                              >
+                                <i class="ri-user-line"></i>
+                              </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                              <h6 class="fs-14 mb-1">
+                                New Specialization Added
+                              </h6>
+                              <small class="text-muted">3 hours ago</small>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                      <div
+                        id="collapseToday2"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="headingToday2"
+                        data-bs-parent="#todayAccordion"
+                      >
+                        <div class="accordion-body ms-2 ps-5">
+                          Added specialization in "Hair Coloring."
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weekly Tab -->
+              <div class="tab-pane" id="weekly-tab" role="tabpanel">
+                <div class="profile-timeline">
+                  <div class="accordion accordion-flush" id="weeklyAccordion">
+                    <div class="accordion-item border-0">
+                      <div class="accordion-header" id="headingWeekly1">
+                        <button
+                          class="accordion-button p-2 shadow-none"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseWeekly1"
+                          aria-expanded="true"
+                          aria-controls="collapseWeekly1"
+                        >
+                          <div class="d-flex">
+                            <div class="flex-shrink-0">
+                              <img
+                                src="{% static 'assets/images/users/avatar-2.jpg' %}"
+                                alt=""
+                                class="avatar-xs rounded-circle"
+                              />
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                              <h6 class="fs-14 mb-1">Branch Reassignment</h6>
+                              <small class="text-muted">5 days ago</small>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                      <div
+                        id="collapseWeekly1"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="headingWeekly1"
+                        data-bs-parent="#weeklyAccordion"
+                      >
+                        <div class="accordion-body ms-2 ps-5">
+                          Reassigned to "Uptown Branch."
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Monthly Tab -->
+              <div class="tab-pane" id="monthly-tab" role="tabpanel">
+                <div class="profile-timeline">
+                  <div class="accordion accordion-flush" id="monthlyAccordion">
+                    <div class="accordion-item border-0">
+                      <div class="accordion-header" id="headingMonthly1">
+                        <button
+                          class="accordion-button p-2 shadow-none"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseMonthly1"
+                          aria-expanded="true"
+                          aria-controls="collapseMonthly1"
+                        >
+                          <div class="d-flex">
+                            <div class="flex-shrink-0 avatar-xs">
+                              <div
+                                class="avatar-title bg-light text-info rounded-circle"
+                              >
+                                <i class="ri-calendar-check-line"></i>
+                              </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                              <h6 class="fs-14 mb-1">Milestone Achieved</h6>
+                              <small class="text-muted">1 month ago</small>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                      <div
+                        id="collapseMonthly1"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="headingMonthly1"
+                        data-bs-parent="#monthlyAccordion"
+                      >
+                        <div class="accordion-body ms-2 ps-5">
+                          Completed 100 appointments in a single month.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- end tab-content -->
+          </div>
+          <!-- end card body -->
+        </div>
+        <!-- end card -->
+      </div>
+      <!-- end col -->
+    </div>
+
+    <!-- end row -->
+  </div>
+  <!--end col-->
+</div>
