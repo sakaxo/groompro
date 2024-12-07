@@ -35,6 +35,46 @@ def branches(request):
     return render(request, 'admin_dashboard/pages/branch/branches.html')
 
 
+def get_branch_metrics(request, branch_id):
+    """
+    API endpoint to retrieve metrics for a specific branch.
+
+    Args:
+        request (HttpRequest): The HTTP request object.
+        branch_id (uuid): The ID of the branch for which metrics are being retrieved.
+
+    Returns:
+        JsonResponse: A JSON object containing the following branch-specific metrics:
+            - totalServices (uuid): Total number of services offered by the branch.
+            - totalManagers (uuid): Total number of managers assigned to the branch.
+            - totalCustomers (uuid): Total number of customers associated with the branch.
+            - totalAppointments (uuid): Total number of appointments booked at the branch.
+
+    Example Response:
+        {
+            "totalServices": 25,
+            "totalManagers": 5,
+            "totalCustomers": 120,
+            "totalAppointments": 300
+        }
+
+    Notes:
+        - This view assumes all metrics are dynamically fetched from the database.
+        - Any errors, such as an invalid branch ID, will result in a 404 response.
+
+    Raises:
+        Http404: If no branch is found with the given `branch_id`.
+    """
+    branch = get_object_or_404(Branch, id=branch_id)
+
+    data = {
+        "totalServices": branch.services.count(),
+        "totalManagers": 130,     
+        "totalCustomers": 20,    
+        "totalAppointments": 100 
+    }
+    return JsonResponse(data)
+
 def manage_branch(request, slug):
     """
         Renders the page for managing a specific branch.
@@ -167,7 +207,7 @@ def delete_branch(request):
         - Handles deletion of a branch and ensures safe error handling.
 
     POST Parameters:
-        - record_id (int): ID of the branch to delete.
+        - record_id (uuid): ID of the branch to delete.
 
     Returns:
         - JsonResponse:

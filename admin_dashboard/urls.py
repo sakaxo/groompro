@@ -12,6 +12,7 @@ urlpatterns = [
   path('api/branches/', branch_views.branch_list, name='branch_list'),
   path('api/branch/create-update/', branch_views.create_update_branch, name='create_update_branch'),
   path('api/branch/delete/', branch_views.delete_branch, name='delete_branch'),
+  path('api/branch-metrics/<uuid:branch_id>/', branch_views.get_branch_metrics, name='get_branch_metrics'),
 
   # base Services management
   path('services/', service_views.services, name='services'),
