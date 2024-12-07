@@ -69,13 +69,20 @@ function fetchBranches(search = "") {
 /**
  * Opens the branch modal for adding or editing a branch.
  *
- * @param {Object|null} branch - The branch data to populate the form fields with. If null, the form will be prepared for adding a new branch.
+ * @param {Object|null} branch - The branch data to populate the form with. If null, the form will be cleared for adding a new branch.
  * @param {number} branch.id - The ID of the branch.
  * @param {string} branch.name - The name of the branch.
  * @param {string} branch.location - The location of the branch.
  * @param {string} branch.phone - The phone number of the branch.
+ * @param {string} branch.email - The email address of the branch.
  */
 function openBranchModal(branch = null) {
+  // Reset form validation and input values
+  const form = $("#branchForm");
+  form.removeClass("was-validated");
+  form.find("input").removeClass("is-invalid");
+  form.find(".invalid-feedback").text("");
+
   // Set modal title and button text based on action
   if (branch) {
     // Edit mode
@@ -106,93 +113,88 @@ function openBranchModal(branch = null) {
 }
 
 /**
- * Handles the creation and updating of a branch.
+ * Initializes the branch form submission handler.
  *
- * This function validates the form data, disables the submit button, and
- * sends an AJAX request to the server to either create or update a branch
- * based on the presence of an ID. It also handles the UI updates and
- * notifications based on the server response.
+ * This function sets up an event listener on the branch form to handle its submission via AJAX.
+ * It performs client-side validation, sends the form data to the server, and handles the server's response.
  *
  * @function
  * @name createUpdateBranch
  *
  * @example
- * // Call this function when the form is submitted
+ * // Call this function to initialize the form submission handler
  * createUpdateBranch();
+ *
+ * @description
+ * The function performs the following steps:
+ * 1. Prevents the default form submission.
+ * 2. Checks the form's validity using Bootstrap validation.
+ * 3. Serializes the form data and sends it to the server via an AJAX POST request.
+ * 4. Updates the submit button's state to indicate saving/updating.
+ * 5. Handles the server's response:
+ *    - If successful, shows a notification, refreshes the branch list, hides the modal, and resets the form.
+ *    - If there are validation errors, displays them next to the corresponding form fields.
+ *    - If an unexpected error occurs, shows an error notification.
  */
 function createUpdateBranch() {
-  let btn = $("#branchModalSubmit");
-  let saving = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...`;
-  let updating = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Updating...`;
+  const form = $("#branchForm");
+  const btn = $("#branchModalSubmit");
 
-  //   get form data for validation
-  var id = $("#branch-id").val();
-  var name = $("#branch-name").val();
-  var location = $("#branch-location").val();
-  var phone = $("#branch-phone").val();
-  var email = $("#branch-email").val();
+  form.on("submit", function (e) {
+    e.preventDefault();
 
-  btn.prop("disabled", true);
-  btn.html(id === "" ? saving : updating);
+    // Bootstrap validation check
+    if (!this.checkValidity()) {
+      form.addClass("was-validated");
+      return;
+    }
 
-  let isValid = true;
-  $(".form-control").removeClass("border-danger");
+    // Remove validation classes if form is valid
+    form.removeClass("was-validated");
 
-  if (name === "") {
-    $("#branch-name").addClass("border-danger");
-    isValid = false;
-  }
+    const formData = form.serialize();
+    const url = form.attr("action");
+    const id = $("#branch-id").val();
 
-  if (location === "") {
-    $("#branch-location").addClass("border-danger");
-    isValid = false;
-  }
+    // Set button to loading state
+    const saving = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...`;
+    const updating = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Updating...`;
+    btn.prop("disabled", true).html(id === "" ? saving : updating);
 
-  if (phone === "") {
-    $("#branch-phone").addClass("border-danger");
-    isValid = false;
-  }
+    // AJAX request
+    $.ajax({
+      url: url,
+      type: "POST",
+      data: formData,
 
-  if (email === "") {
-    $("#branch-email").addClass("border-danger");
-    isValid = false;
-  }
+      success: function (response) {
+        btn.prop("disabled", false).text(id === "" ? "Save" : "Update");
 
-  if (!isValid) {
-    btn.prop("disabled", false);
-    btn.text(id === "" ? "Save" : "Update");
-    return;
-  }
+        if (response.success) {
+          showNotification(response.message, response.success);
+          fetchBranches(); // Refresh the branch list
+          $("#branchModal").modal("hide");
 
-  const formData = $("#branchForm").serialize();
-  const url = $("#branchForm").attr("action");
+          // Reset form
+          form[0].reset();
+        } else {
+          // Handle server-side validation errors
+          const errors = response.errors;
+          for (const field in errors) {
+            const input = $(`[name="${field}"]`);
+            input.addClass("is-invalid");
+            input.siblings(".invalid-feedback").text(errors[field]);
+          }
+        }
+      },
 
-  $.ajax({
-    url: url,
-    type: "POST",
+      error: function (error) {
+        btn.prop("disabled", false).text(id === "" ? "Save" : "Update");
 
-    data: formData,
-
-    success: function (response) {
-      btn.prop("disabled", false);
-      btn.text(id === "" ? "Save" : "Update");
-
-      if (response.success) {
-        showNotification(response.message, true);
-        fetchBranches();
-        $("#branchModal").modal("hide");
-      } else {
-        showNotification(response.message, false);
-      }
-    },
-
-    error: function (error) {
-      btn.prop("disabled", false);
-      btn.text(id === "" ? "Save" : "Update");
-
-      const msg = error.responseJSON.message || "An unexpected error occurred";
-      showNotification(msg, false);
-    },
+        const msg = error.responseJSON.message || "An error occurred";
+        showNotification(msg, false);
+      },
+    });
   });
 }
 
@@ -206,11 +208,7 @@ $(document).ready(function () {
     fetchBranches(search);
   });
 
-  //   handle form submission
-  $("#branchForm").on("submit", function (e) {
-    e.preventDefault();
-    createUpdateBranch();
-  });
+  createUpdateBranch();
 
   //   handle delete
   $("#deleteRecordBtn").on("click", function (e) {

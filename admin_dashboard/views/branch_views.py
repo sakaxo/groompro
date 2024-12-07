@@ -1,3 +1,16 @@
+"""
+File: branch_views.py
+
+Description:
+    This file contains views for managing the "Branch" entity in the admin dashboard.
+    The views support functionalities such as:
+    - Rendering templates for branch-related pages.
+    - Retrieving branch details and lists (including search functionality).
+    - Creating, updating, and deleting branches using JSON-based API endpoints.
+    - Validation for input data related to branches.
+    
+"""
+
 from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import  require_POST
 from login_required import login_not_required
@@ -5,14 +18,37 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from core_app.models import Branch
 from django.db.models import Q
+from admin_dashboard.validation.branch import validate_branch_data
 
 
 def branches(request):
-    """ Render the branches page. """
+    """
+        Renders the list page for branches.
+
+        Template: admin_dashboard/pages/branch/branches.html
+        Purpose:
+            - Displays a dashboard page where administrators can view and manage all branches.
+
+        Returns:
+            - Rendered HTML page for branch management.
+    """
     return render(request, 'admin_dashboard/pages/branch/branches.html')
 
 
 def manage_branch(request, slug):
+    """
+        Renders the page for managing a specific branch.
+
+        Template: admin_dashboard/pages/branch/manage_branch.html
+        Purpose:
+            - Displays the details of a specific branch for viewing or editing.
+
+        Args:
+            slug (str): The unique slug identifying a specific branch.
+
+        Returns:
+            - Rendered HTML page with branch details in context.
+    """
     branch = get_object_or_404(Branch, slug=slug)
 
     context = {
@@ -23,13 +59,16 @@ def manage_branch(request, slug):
 
 def branch_list(request):
     """
-        Retrieve and return a list of branches as a JSON response. Optionally filter branches by a search query.
-        
-        JsonResponse: A JSON response containing a list of branches. Each branch is represented as a dictionary with keys:
-            - id (uuid): The branch ID.
-            - name (str): The branch name.
-            - location (str): The branch location.
-            - phone (str): The branch phone number.
+        Retrieves a list of branches as JSON data, optionally filtered by a search query.
+
+        Purpose:
+            - Provides a JSON endpoint to fetch branch details for display in the admin dashboard.
+
+        Query Parameters:
+            - search (str, optional): A string to filter branches by name, location, or phone.
+
+        Returns:
+            - JsonResponse: A JSON object containing a list of branches with their details.
     """
     
     search_query = request.GET.get('search', '')
@@ -63,49 +102,58 @@ def branch_list(request):
 @require_POST
 def create_update_branch(request):
     """
-    Handles creating or updating a branch based on POST data.
+    Creates or updates a branch based on the POST request data.
 
-    Expects the following POST parameters:
-        - branch_id (optional): ID of the branch to update. If not provided, a new branch is created.
-        - name: Name of the branch.
-        - location: Location of the branch.
-        - phone: Phone number of the branch.
-        
-        JsonResponse: A JSON response with the operation result.
-        Exception: Returns a 500 status code with the error message if an error occurs.
+    Purpose:
+        - Handles the creation of a new branch or updates an existing branch.
+
+    POST Parameters:
+        - branch_id (int, optional): ID of the branch to update (for updates only).
+        - name (str): Name of the branch (required).
+        - location (str): Location of the branch (required).
+        - phone (str): Phone number of the branch (required).
+        - email (str): Email of the branch (required).
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
+            - errors (dict, optional): Validation errors, if any.
     """
 
     branch_id = request.POST.get('branch_id')
-    name = request.POST.get('name')
-    location = request.POST.get('location')
-    phone = request.POST.get('phone')
-    email = request.POST.get('email')
+    branch = None
 
-    # Validate data
-    if not name or not location or not phone or not email:
-        return JsonResponse({'success': False, 'message': 'All fields are required'}, status=400)
+    if branch_id:
+        branch = get_object_or_404(Branch, id=branch_id)
+
+    # Validate the input data
+    errors, name, location, phone, email = validate_branch_data(request.POST, branch)
+
+    if errors:
+        return JsonResponse({'success': False, 'errors': errors, 'message': 'Validation errors occurred'})
 
     try:
-        # Create the branch
-        if branch_id:
-            branch = get_object_or_404(Branch, id=branch_id)
+        # Update existing branch
+        if branch:
             branch.name = name
             branch.location = location
             branch.phone = phone
             branch.email = email
             branch.save()
-
             message = 'Branch updated successfully'
-
         else:
-
-            Branch.objects.create(name=name, location=location, phone=phone, email=email)
-        
+            # Create new branch
+            Branch.objects.create(
+                name=name,
+                location=location,
+                phone=phone,
+                email=email
+            )
             message = 'Branch created successfully'
-            
+
         return JsonResponse({'success': True, 'message': message})
-    
-    
+
     except Exception as e:
         return JsonResponse({'success': False, 'message': str(e)}, status=500)
 
@@ -114,15 +162,17 @@ def create_update_branch(request):
 def delete_branch(request):
     """
     Deletes a branch based on the branch_id provided in the POST request.
-    
-    Args:
-        request (HttpRequest): The HTTP request object containing the POST data.
+
+    Purpose:
+        - Handles deletion of a branch and ensures safe error handling.
+
+    POST Parameters:
+        - record_id (int): ID of the branch to delete.
 
     Returns:
-        JsonResponse: A JSON response indicating the success or failure of the deletion operation.
-            - If the branch is successfully deleted, returns {'success': True, 'message': 'Branch deleted successfully'}.
-            - If the branch does not exist, returns {'success': False, 'message': 'Branch does not exist'} with a 404 status code.
-            - If an unexpected error occurs, returns {'success': False, 'message': str(e)} with a 500 status code.
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
     """
     branch_id = request.POST.get('record_id')
 
@@ -138,3 +188,5 @@ def delete_branch(request):
 
 
     return JsonResponse({'success': True, 'message': 'Branch deleted successfully'})
+
+

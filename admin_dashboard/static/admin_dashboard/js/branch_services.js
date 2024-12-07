@@ -476,10 +476,77 @@ function openServiceModal(button) {
   $("#editServiceModal").modal("show");
 
   // Populate the form fields
-  $("#serviceId").val(serviceInfo.id);
-  $("#editServiceName").val(serviceInfo.name);
-  $("#editServiceDuration").val(serviceInfo.duration);
+  $("#editServiceId").val(serviceInfo.id);
+  $("#editServiceName").text(serviceInfo.name);
+  $("#editBasePrice").val(serviceInfo.base_price);
   $("#editBranchPrice").val(serviceInfo.branch_price);
+
+  serviceInfo.status
+    ? $("#editServiceStatus").prop("checked", true)
+    : $("#editServiceStatus").prop("checked", false);
+}
+
+/**
+ * Handles the update of a branch service via the edit modal.
+ */
+function handleBranchServiceUpdate() {
+  const form = $("#editServiceForm");
+  const saveButton = form.find("button[type='submit']");
+
+  form.on("submit", function (e) {
+    e.preventDefault(); // Prevent default form submission
+
+    // Check Bootstrap client-side validation
+    if (!this.checkValidity()) {
+      form.addClass("was-validated");
+      return;
+    }
+
+    // Remove validation classes to reset state
+    form.removeClass("was-validated");
+
+    const formData = form.serialize(); // Serialize form data for submission
+    const url = form.attr("action"); // Get the form's action URL
+
+    // Show loading state on the save button
+    saveButton.prop("disabled", true).html(`
+      <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...
+    `);
+
+    // Perform AJAX request to update the service
+    $.ajax({
+      url: url,
+      type: "POST",
+      data: formData,
+      success: function (response) {
+        // Reset button state
+        saveButton.prop("disabled", false).html("Save Changes");
+
+        if (response.success) {
+          // Notify success and refresh services table
+          showNotification(response.message, true);
+          loadBranchServicesForDisplay(); // Refresh branch services list
+          $("#editServiceModal").modal("hide"); // Close the modal
+        } else {
+          // Display server-side validation errors
+          const errors = response.errors;
+          for (const field in errors) {
+            const input = form.find(`[name="${field}"]`);
+            input.addClass("is-invalid"); // Highlight invalid field
+            input.siblings(".invalid-feedback").text(errors[field]); // Display error message
+          }
+        }
+      },
+      error: function (error) {
+        // Reset button state
+        saveButton.prop("disabled", false).html("Save Changes");
+
+        const err =
+          error.responseJSON?.message || "An error occurred. Please try again.";
+        showNotification(err, false);
+      },
+    });
+  });
 }
 
 // document ready
@@ -519,4 +586,7 @@ $(document).ready(function () {
       loadUnassociatedServicesForAddition,
     ]);
   });
+
+  // Handle service update
+  handleBranchServiceUpdate();
 });

@@ -46,6 +46,7 @@
     </div>
   </div>
 </div>
+
 <!-- Edit Service Modal -->
 <div
   class="modal fade"
@@ -56,7 +57,13 @@
 >
   <div class="modal-dialog">
     <div class="modal-content">
-      <form id="editServiceForm">
+      <form
+        id="editServiceForm"
+        action="{% url 'admin_app:edit_branch_service' branch.id %}"
+        class="needs-validation"
+        novalidate
+      >
+        {% csrf_token %}
         <div class="modal-header">
           <h5 class="modal-title" id="editServiceModalLabel">
             Edit Branch Service
@@ -70,41 +77,53 @@
         </div>
         <div class="modal-body">
           <input type="hidden" id="editServiceId" name="service_id" />
+
           <!-- Service Name (Read-Only) -->
           <div class="mb-3">
             <label for="editServiceName" class="form-label">Service Name</label>
-            <input
-              type="text"
-              class="form-control"
-              id="editServiceName"
-              name="service_name"
-              readonly
-            />
+            <p id="editServiceName" class="form-control bg-light"></p>
           </div>
-          <!-- Duration -->
+
           <div class="mb-3">
-            <label for="editServiceDuration" class="form-label"
-              >Duration (mins)</label
-            >
-            <input
-              type="number"
-              class="form-control"
-              id="editServiceDuration"
-              name="duration"
-            />
+            <label for="service-base-price" class="form-label">
+              Base Price
+            </label>
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="base-price-addon">$</span>
+              <input
+                type="number"
+                class="form-control"
+                id="editBasePrice"
+                disabled
+              />
+            </div>
           </div>
+
           <!-- Branch Price -->
           <div class="mb-3">
-            <label for="editBranchPrice" class="form-label"
-              >Branch Price ($)</label
-            >
-            <input
-              type="number"
-              class="form-control"
-              id="editBranchPrice"
-              name="branch_price"
-            />
+            <label for="editBranchPrice" class="form-label">
+              Branch Price
+              <span class="text-danger">*</span>
+            </label>
+
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="base-price-addon">$</span>
+              <input
+                type="number"
+                class="form-control"
+                id="editBranchPrice"
+                name="branch_price"
+                step="0.01"
+                min="0"
+                placeholder="Enter branch price"
+                required
+              />
+              <div class="invalid-feedback">
+                Please provide a valid branch price.
+              </div>
+            </div>
           </div>
+
           <!-- Status -->
           <div class="form-check">
             <input
@@ -116,6 +135,9 @@
             <label class="form-check-label" for="editServiceStatus">
               Active
             </label>
+            <small class="form-text d-block">
+              <em>Uncheck to make this service unavailable for booking.</em>
+            </small>
           </div>
         </div>
         <div class="modal-footer">

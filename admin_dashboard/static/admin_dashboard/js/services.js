@@ -74,46 +74,67 @@ function fetchServices(search = "") {
 }
 
 function createUpdateService() {
-  var form = $("#serviceForm");
-  var formData = form.serialize();
-  var url = form.attr("action");
-  var btn = $("#serviceModalSubmit");
-  var id = $("#service-id").val();
+  const form = $("#serviceForm");
 
-  btn
-    .prop("disabled", true)
-    .html(
-      `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...`
-    );
+  form.on("submit", function (event) {
+    event.preventDefault();
 
-  $.ajax({
-    url: url,
-    type: "POST",
-    data: formData,
+    if (!this.checkValidity()) {
+      form.addClass("was-validated");
+      return;
+    }
 
-    success: function (response) {
-      btn.prop("disabled", false);
-      btn.text(id === "" ? "Save" : "Update");
+    //form valid, remove was-validated class
+    form.removeClass("was-validated");
 
-      if (response.success) {
-        showNotification(response.message, true);
-        fetchServices();
-        $("#serviceModal").modal("hide");
-      } else {
-        showNotification(response.message, false);
-      }
-    },
+    const formData = form.serialize();
+    const url = form.attr("action");
+    const btn = $("#serviceModalSubmit");
+    const id = $("#service-id").val();
 
-    error: function (error) {
-      btn.prop("disabled", false);
-      btn.text(id === "" ? "Save" : "Update");
-      showNotification("An error occurred", false);
-    },
+    // Disable button and show processing state
+    btn.prop("disabled", true).html(`
+      <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...
+    `);
+
+    // Perform AJAX request
+    $.ajax({
+      url: url,
+      type: "POST",
+      data: formData,
+      success: function (response) {
+        btn.prop("disabled", false).text(id === "" ? "Save" : "Update");
+
+        if (response.success) {
+          showNotification(response.message, response.success);
+          fetchServices(); // Refresh the list of services
+          $("#serviceModal").modal("hide");
+        } else {
+          // Display error messages
+          const errors = response.errors;
+          for (const field in errors) {
+            const input = $(`[name="${field}"]`);
+            input.addClass("is-invalid");
+            input.siblings(".invalid-feedback").text(errors[field]);
+          }
+        }
+      },
+      error: function (error) {
+        btn.prop("disabled", false).text(id === "" ? "Save" : "Update");
+        const err = error.responseJSON.message || "An error occurred";
+        showNotification(err, false);
+      },
+    });
   });
 }
 
 function openServiceModal(service = null) {
-  // Set modal title and button text based on action
+  // Reset form validation
+  const form = $("#serviceForm");
+  form.removeClass("was-validated");
+  form.find("input").removeClass("is-invalid");
+  form.find(".invalid-feedback").text("");
+
   if (service) {
     // Edit mode
     $("#serviceModalLabel").text("Edit Service");
@@ -151,11 +172,7 @@ $(document).ready(function () {
     fetchServices(search);
   });
 
-  //   handle form submission
-  $("#serviceForm").on("submit", function (e) {
-    e.preventDefault();
-    createUpdateService();
-  });
+  createUpdateService();
 
   //   handle delete
   $("#deleteRecordBtn").on("click", function (e) {

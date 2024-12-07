@@ -84,55 +84,72 @@
         <form
           id="branchForm"
           action="{% url 'admin_app:create_update_branch' %}"
+          class="needs-validation"
+          novalidate
         >
           {% csrf_token %}
           <input type="hidden" name="branch_id" id="branch-id" />
 
           <div class="mb-3">
-            <label for="branch-name" class="form-label"
-              >Branch Name <span class="text-danger">*</span></label
-            >
+            <label for="branch-name" class="form-label">
+              Branch Name <span class="text-danger">*</span>
+            </label>
             <input
               type="text"
               class="form-control"
               id="branch-name"
               name="name"
+              required
             />
+            <div class="invalid-feedback">
+              Please provide a valid branch name.
+            </div>
           </div>
 
           <div class="mb-3">
-            <label for="branch-location" class="form-label"
-              >Location<span class="text-danger">*</span></label
-            >
+            <label for="branch-location" class="form-label">
+              Location <span class="text-danger">*</span>
+            </label>
             <input
               type="text"
               class="form-control"
               id="branch-location"
               name="location"
+              required
             />
+            <div class="invalid-feedback">Please provide a valid location.</div>
           </div>
 
           <div class="mb-3">
-            <label for="branch-phone" class="form-label"
-              >Phone <span class="text-danger">*</span></label
-            >
+            <label for="branch-phone" class="form-label">
+              Phone <span class="text-danger">*</span>
+            </label>
             <input
-              type="text"
+              type="tel"
               class="form-control"
               id="branch-phone"
               name="phone"
+              required
             />
+            <div class="invalid-feedback">
+              Please provide a valid phone number.
+            </div>
           </div>
+
           <div class="mb-3">
-            <label for="branch-email" class="form-label"
-              >Email <span class="text-danger">*</span></label
-            >
+            <label for="branch-email" class="form-label">
+              Email <span class="text-danger">*</span>
+            </label>
             <input
-              type="text"
+              type="email"
               class="form-control"
               id="branch-email"
               name="email"
+              required
             />
+            <div class="invalid-feedback">
+              Please provide a valid email address.
+            </div>
           </div>
 
           <button type="submit" class="btn btn-primary" id="branchModalSubmit">

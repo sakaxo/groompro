@@ -1,21 +1,49 @@
-from django.shortcuts import render, get_object_or_404, redirect
+"""
+File: service_views.py
+Description:
+    This file contains views for managing "Service" and "BranchService" entities in the admin dashboard. 
+    The views enable the following functionalities:
+    - Rendering templates for service-related pages.
+    - Listing and filtering services and branch-specific services.
+    - Creating, updating, and deleting services at both global and branch levels.
+    - Managing service associations with branches.
+    - Supporting JSON-based API endpoints for service operations.
+
+"""
+
+from admin_dashboard.validation.service import validate_service_data, validate_branch_service_data
 from core_app.models import Service, BranchService, Branch
-from django.http import JsonResponse
+from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import  require_POST
-from django.db.models import Q
 from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+from django.db.models import Q
 import json
 
 
+def services(request):
+    """
+    Renders the page for managing global services.
 
-def manage_services(request):
+    Template: admin_dashboard/pages/service/services.html
+    Purpose:
+        - Displays the global services management page where administrators can view, add, edit, or delete services.
+
+    Returns:
+        - Rendered HTML page for managing services.
+    """
     return render(request, 'admin_dashboard/pages/service/services.html')
-
 
 
 def service_list(request):
     """
-        Retrieve and return a list of services as a JSON response. Optionally filter services by a search query.
+    Retrieves a list of global services as JSON data, optionally filtered by a search query.
+
+    Query Parameters:
+        - search (str, optional): A string to filter services by name, duration, or base price.
+
+    Returns:
+        - JsonResponse: A JSON object containing a list of services with their details.
     """
     search_query = request.GET.get('search', '')
 
@@ -45,44 +73,77 @@ def service_list(request):
     return JsonResponse({'services': services_list})
 
 
+
 @require_POST
 def create_update_service(request):
+    """
+    Creates or updates a global service based on POST data.
+
+    POST Parameters:
+        - service_id (int, optional): ID of the service to update (for updates only).
+        - name (str): Name of the service (required).
+        - description (str): Description of the service (optional).
+        - duration (uuid): Duration of the service (required).
+        - base_price (float): Base price of the service (required).
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
+            - errors (dict, optional): Validation errors, if any.
+    """
+
     service_id = request.POST.get('service_id')
-    name = request.POST.get('name')
-    description = request.POST.get('description')
-    duration = request.POST.get('duration')
-    base_price = request.POST.get('base_price')
+    service = None
+
+    if service_id:
+        service = get_object_or_404(Service, id=service_id)
+
+    # Validate the input data
+    errors, name, description, duration, base_price = validate_service_data(request.POST, service)
+
+    if errors:
+        return JsonResponse({'success': False, 'errors': errors, 'message': 'Validation errors occurred'})
 
     try:
-        if service_id:
-            service = get_object_or_404(Service, id=service_id)
+        # Update existing service
+        if service:
             service.name = name
             service.description = description
             service.duration = duration
             service.base_price = base_price
             service.save()
-
             message = 'Service updated successfully'
-
         else:
-            service = Service.objects.create(
+            # Create new service
+            Service.objects.create(
                 name=name,
                 description=description,
                 duration=duration,
                 base_price=base_price
             )
-
             message = 'Service created successfully'
-
 
         return JsonResponse({'success': True, 'message': message})
 
     except Exception as e:
         return JsonResponse({'success': False, 'message': str(e)}, status=500)
-    
+
 
 @require_POST
 def delete_base_service(request):
+    """
+    Deletes a global service based on the provided service ID.
+
+    POST Parameters:
+        - record_id (uuid): ID of the service to delete.
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
+    """
+
     service_id = request.POST.get('record_id')
 
     try:
@@ -100,11 +161,20 @@ def delete_base_service(request):
 
 
 
-
 def get_unassociated_services_for_branch(request, branch_id):
     """
-        Handles the retrieval and filtering of service objects that are not assigned to a branch.
+    Retrieves a list of services that are not associated with a specific branch.
+
+    Args:
+        branch_id (uuid): ID of the branch to filter unassociated services.
+
+    Query Parameters:
+        - search (str, optional): A string to filter unassociated services by name, duration, or base price.
+
+    Returns:
+        - JsonResponse: A JSON object containing unassociated services with their details.
     """
+
     search_query = request.GET.get('search', '')
 
     branch = get_object_or_404(Branch, id=branch_id)
@@ -136,7 +206,18 @@ def get_unassociated_services_for_branch(request, branch_id):
 
 
 def get_branch_services(request, branch_id):
-    # branch_id = request.GET.get('branch_id')
+    """
+    Retrieves a list of services associated with a specific branch.
+
+    Args:
+        branch_id (uuid): ID of the branch to filter services.
+
+    Query Parameters:
+        - search (str, optional): A string to filter associated services by name, duration, or price.
+
+    Returns:
+        - JsonResponse: A JSON object containing branch-specific services and their details.
+    """
     search_query = request.GET.get('search', '')
 
     branch = get_object_or_404(Branch, id=branch_id)
@@ -156,7 +237,6 @@ def get_branch_services(request, branch_id):
         {
             'id': branch_service.id,
             'name': branch_service.service.name,
-            # 'description': branch_service.service.description,
             'duration': branch_service.service.duration,
             'base_price': branch_service.service.base_price,
             'branch_price': branch_service.price,
@@ -172,6 +252,24 @@ def get_branch_services(request, branch_id):
 @csrf_exempt
 @require_POST
 def add_branch_services(request):
+    """
+    Adds services to a specific branch, creating or updating branch-service associations.
+
+    Purpose:
+        - Associates global services with a branch and optionally sets a custom branch-specific price.
+
+    POST Parameters:
+        - branch_id (uuid): ID of the branch to which services are being added (required).
+        - services (list of dicts): A JSON-encoded list of service objects with the following keys:
+            - id (uuid): ID of the global service being associated (required).
+            - branch_price (float, optional): Custom price for the service at the branch level.
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Summary of the operation.
+    """
+
     try:
         branch_id = request.POST.get("branch_id")  
         services = request.POST.get("services")  # Get services as a JSON string
@@ -214,6 +312,22 @@ def add_branch_services(request):
 @csrf_exempt
 @require_POST
 def remove_branch_services(request):
+    """
+    Removes associations between services and a branch.
+
+    Purpose:
+        - Deletes branch-service associations based on the provided service IDs.
+
+    POST Parameters:
+        - branch_id (uuid): ID of the branch from which services are being removed (required).
+        - services (list of int): A JSON-encoded list of IDs representing branch-service records to delete.
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Summary of the operation.
+    """
+
     try:
         branch_id = request.POST.get("branch_id")  
         branch_services = request.POST.get("services")  # Get services as a JSON string
@@ -247,9 +361,21 @@ def remove_branch_services(request):
 
 @require_POST
 def delete_branch_service(request):
-    """ 
-        Delete a branch service instance.
     """
+    Deletes a single branch-service association.
+
+    Purpose:
+        - Removes the association between a service and a branch by deleting the branch-service record.
+
+    POST Parameters:
+        - record_id (uuid): ID of the branch-service record to delete (required).
+
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
+    """
+    
     if request.method == "POST":
         service_id = request.POST.get('record_id')
         branch_service = get_object_or_404(BranchService, id=service_id)
@@ -262,40 +388,47 @@ def delete_branch_service(request):
     return JsonResponse({'success': True, 'message': 'Branch service deleted successfully'})
     
 
+@require_POST
+def edit_branch_service(request, branch_id):
+    """
+    Edits a branch service by updating its price.
 
+    Args:
+        branch_id (uuid): ID of the branch to which the service belongs.
 
-# # BranchService Views
+    POST Parameters:
+        - branch_price (float): The new price for the branch service (required).
+        - service_id (uuid): The ID of the service being updated (required).
 
-# def branchservice_list(request):
-#     branch_services = BranchService.objects.select_related('service', 'branch').all()
-#     return render(request, 'branchservice_list.html', {'branch_services': branch_services})
+    Returns:
+        - JsonResponse:
+            - success (bool): Whether the operation succeeded.
+            - message (str): Success or error message.
+            - errors (dict, optional): Validation errors, if any.
+    """
+    branch = get_object_or_404(Branch, pk=branch_id)
+    service_id = request.POST.get('service_id') 
+    status = request.POST.get('status') == "on" # convert the status to boolean
 
+    # Validate the input data
+    errors, branch_price = validate_branch_service_data(request.POST)
 
-# def branchservice_detail(request, pk):
-#     branch_service = get_object_or_404(BranchService, pk=pk)
-#     return render(request, 'branchservice_detail.html', {'branch_service': branch_service})
+    if errors:
+        return JsonResponse({'success': False, 'errors': errors, 'message': 'Validation errors occurred'})
 
+    try:
+        # # Fetch the BranchService instance
+        branch_service = get_object_or_404(BranchService, branch=branch, id=service_id)
 
-# def branchservice_create(request):
-#     if request.method == "POST":
-#         form = BranchServiceForm(request.POST)
-#         if form.is_valid():
-#             form.save()
-#             return redirect('branchservice_list')
-#     else:
-#         form = BranchServiceForm()
-#     return render(request, 'branchservice_form.html', {'form': form})
+        # # Update and save the branch service
+        branch_service.price = branch_price
+        branch_service.is_active = status
+        branch_service.save()
 
+        return JsonResponse({'success': True, 'message': 'Branch service updated successfully'})
 
-# def branchservice_update(request, pk):
-#     branch_service = get_object_or_404(BranchService, pk=pk)
-#     if request.method == "POST":
-#         form = BranchServiceForm(request.POST, instance=branch_service)
-#         if form.is_valid():
-#             form.save()
-#             return redirect('branchservice_detail', pk=pk)
-#     else:
-#         form = BranchServiceForm(instance=branch_service)
-#     return render(request, 'branchservice_form.html', {'form': form})
+    except BranchService.DoesNotExist:
+        return JsonResponse({'success': False, 'message': 'Branch service does not exist'}, status=404)
 
-
+    except Exception as e:
+        return JsonResponse({'success': False, 'message': f"An error occurred: {str(e)}"}, status=500)
