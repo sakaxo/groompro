@@ -11,7 +11,7 @@
         <button
           class="btn btn-primary add-btn"
           data-bs-toggle="modal"
-          data-bs-target="#addStylistModal"
+          data-bs-target="#createBranchStylistModal"
         >
           <i class="ri-add-fill me-1 align-bottom"></i> Add Stylist
         </button>
@@ -26,7 +26,7 @@
 </div>
 
 <!-- Search and Filters -->
-<div class="card" id="userList">
+<div class="card">
   <div class="card-header">
     <div class="row g-2">
       <div class="col-md-3">
@@ -70,6 +70,142 @@
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="createBranchStylistModal"
+  tabindex="-1"
+  aria-labelledby="createBranchStylistModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Form with validation classes -->
+      <form
+        id="addStylistForm"
+        class="needs-validation"
+        novalidate
+        action="{% url 'admin_app:add_stylist' %}"
+      >
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="createBranchStylistModalLabel">
+            Add Stylist
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="branch" class="form-label">
+              Branch
+              <span class="text-danger">*</span>
+            </label>
+            <select class="form-select" id="branch" name="branch_id" required>
+              <option value="" disabled selected>Choose...</option>
+              {% for branch in branches %}
+              <option value="{{ branch.id }}">{{ branch.name }}</option>
+              {% endfor %}
+            </select>
+            <div class="invalid-feedback">
+              Please select a branch for the stylist or create a branch first.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="firstName" class="form-label">
+              First Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="firstName"
+              name="first_name"
+              required
+            />
+            <div class="invalid-feedback">First name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="lastName" class="form-label">
+              Last Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="lastName"
+              name="last_name"
+              required
+            />
+            <div class="invalid-feedback">Last name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              Email
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+            />
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label"
+              >Phone Number
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="phoneNumber"
+              name="phone_number"
+              required
+            />
+            <div class="invalid-feedback">Phone number is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="experienceLevel" class="form-label">
+              Experience Level
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select"
+              id="experienceLevel"
+              name="experience_level"
+              required
+            >
+              <option value="" disabled selected>Choose...</option>
+              <option value="junior">Junior</option>
+              <option value="senior">Senior</option>
+              <option value="master">Master</option>
+            </select>
+            <div class="invalid-feedback">Experience level is required.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

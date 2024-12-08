@@ -1,6 +1,6 @@
 {% extends 'admin_dashboard/base.html' %} {% load static %}
 <!--  -->
-{% block pagetitle %}Manage Branch{% endblock %}
+{% block pagetitle %}Manage {{branch.name}}{% endblock %}
 <!--  -->
 {% block content %}
 <div
@@ -9,6 +9,7 @@
   data-branch-id="{{ branch.id }}"
   data-unassociated-services-url="{% url 'admin_app:get_unassociated_services_for_branch' branch.id %}"
   data-branch-services-url="{% url 'admin_app:get_branch_services' branch.id %}"
+  data-branch-stylists-url="{% url 'admin_app:get_branch_stylists' branch.id %}"
   data-branch-metrics-url="{% url 'admin_app:get_branch_metrics' branch.id %}"
 >
   <div class="card-body">
@@ -40,16 +41,7 @@
             aria-selected="false"
             >Services</a
           >
-          <a
-            class="nav-link mb-2"
-            id="v-pills-managers-tab"
-            data-bs-toggle="pill"
-            href="#v-pills-managers"
-            role="tab"
-            aria-controls="v-pills-managers"
-            aria-selected="false"
-            >Managers</a
-          >
+
           <a
             class="nav-link mb-2"
             id="v-pills-stylists-tab"
@@ -58,8 +50,33 @@
             role="tab"
             aria-controls="v-pills-stylists"
             aria-selected="false"
-            >Stylists</a
           >
+            Stylists
+          </a>
+
+          <a
+            class="nav-link mb-2"
+            id="v-pills-managers-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-managers"
+            role="tab"
+            aria-controls="v-pills-managers"
+            aria-selected="false"
+          >
+            Managers
+          </a>
+
+          <a
+            class="nav-link"
+            id="v-pills-appointments-tab"
+            data-bs-toggle="pill"
+            href="#v-pills-appointments"
+            role="tab"
+            aria-controls="v-pills-appointments"
+            aria-selected="false"
+            >Appointments</a
+          >
+
           <a
             class="nav-link"
             id="v-pills-leave-tab"
@@ -68,8 +85,9 @@
             role="tab"
             aria-controls="v-pills-leave"
             aria-selected="false"
-            >Leave Request</a
           >
+            Leave Request
+          </a>
         </div>
       </div>
       <!-- end col -->
@@ -110,6 +128,15 @@
           >
             {% include './tabs/branch_stylists.html' %}
           </div>
+
+          <div
+            class="tab-pane fade"
+            id="v-pills-appointments"
+            role="tabpanel"
+            aria-labelledby="v-pills-appointments-tab"
+          >
+            {% include './tabs/branch_appointments.html' %}
+          </div>
           <div
             class="tab-pane fade"
             id="v-pills-leave"
@@ -129,4 +156,5 @@
 {% block pageScripts %}
 <script src="{% static 'admin_dashboard/js/branch_metrics.js' %}"></script>
 <script src="{% static 'admin_dashboard/js/branch_services.js' %}"></script>
+<script src="{% static 'admin_dashboard/js/branch_stylists.js' %}"></script>
 {% endblock pageScripts %}

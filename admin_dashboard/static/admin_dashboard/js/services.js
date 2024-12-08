@@ -1,7 +1,39 @@
 /**
+ * File: services.js
+ *
+ * Description:
+ *    This script manages the interaction for the Service management dashboard in the admin panel.
+ *    It includes:
+ *      - Fetching and dynamically displaying services in a table.
+ *      - Creating and updating service details via a modal form.
+ *      - Deleting services with confirmation.
+ *      - Searching services based on user input.
+ *
+ * Dependencies:
+ *    - jQuery: For DOM manipulation and AJAX requests.
+ *    - Bootstrap: For modals and form validation classes.
+ *    - Utility Functions: `showNotification`, `deleteRecord`, `configureDeleteModal`.
+ *
+ * Functions:
+ *    - `fetchServices`: Fetches service data and populates the services table.
+ *    - `createUpdateService`: Handles service creation and updates with form validation.
+ *    - `openServiceModal`: Opens the service modal for adding or editing services.
+ *    - `document.ready`: Initializes event listeners and preloads data when the page loads.
+ */
+
+/**
  * Fetches services from the server and updates the services table.
  *
- * @param {string} [search=""] - The search query to filter services.
+ * Purpose:
+ *    - Fetches service data via an AJAX GET request.
+ *    - Dynamically populates the `#servicesTableBody` table.
+ *    - Displays appropriate messages for loading, errors, or no results.
+ *
+ * Args:
+ *    - search (string): Optional search query to filter services (default: "").
+ *
+ * Updates:
+ *    - Populates the service table with fetched data or appropriate messages.
  */
 function fetchServices(search = "") {
   var table = $("#servicesTableBody");
@@ -73,6 +105,17 @@ function fetchServices(search = "") {
   });
 }
 
+/**
+ * Handles service creation or updates via form submission.
+ *
+ * Purpose:
+ *    - Validates the form and submits data via AJAX to create or update a service.
+ *    - Provides UI feedback for processing, success, or errors.
+ *
+ * Updates:
+ *    - On success: Closes the modal, reloads the service list, and shows a notification.
+ *    - On failure: Displays server-side validation errors.
+ */
 function createUpdateService() {
   const form = $("#serviceForm");
 
@@ -128,6 +171,20 @@ function createUpdateService() {
   });
 }
 
+/**
+ * Opens the service modal in "add" or "edit" mode.
+ *
+ * Purpose:
+ *    - Resets the form and clears validation errors.
+ *    - Populates the form fields with service data if provided.
+ *    - Sets the modal title and submit button text based on the mode.
+ *
+ * Args:
+ *    - service (object | null): The service data for editing, or null for adding a new service.
+ *
+ * Updates:
+ *    - Prepares the modal and form for either adding or editing a service.
+ */
 function openServiceModal(service = null) {
   // Reset form validation
   const form = $("#serviceForm");
@@ -163,20 +220,27 @@ function openServiceModal(service = null) {
   $("#serviceModal").modal("show");
 }
 
+/**
+ * Initializes the page when the DOM is fully loaded.
+ *
+ * Purpose:
+ *    - Preloads the service list into the table.
+ *    - Sets up event listeners for searching, form submission, and deletion.
+ */
 $(document).ready(function () {
   fetchServices();
 
-  // perform search
+  // Search functionality
   $("#searchService").on("keyup", function () {
     var search = $(this).val();
     fetchServices(search);
   });
 
-  createUpdateService();
+  createUpdateService(); // Initialize form submission handler
 
-  //   handle delete
+  // Handle delete action
   $("#deleteRecordBtn").on("click", function (e) {
     e.preventDefault;
-    deleteRecord(fetchServices);
+    deleteRecord(fetchServices); // Reload data after deletion
   });
 });

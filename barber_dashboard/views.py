@@ -27,3 +27,6 @@ def schedule(request):
 # Profile Settings
 def profile(request):
     return render(request, 'barber/pages/profile.html')
+# Profile Settings
+def profile_settings(request):
+    return render(request, 'barber/pages/profile_settings.html')

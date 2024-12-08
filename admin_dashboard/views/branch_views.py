@@ -20,6 +20,7 @@ from core_app.models import Branch
 from django.db.models import Q
 from admin_dashboard.validation.branch import validate_branch_data
 
+import random
 
 def branches(request):
     """
@@ -47,14 +48,14 @@ def get_branch_metrics(request, branch_id):
         JsonResponse: A JSON object containing the following branch-specific metrics:
             - totalServices (uuid): Total number of services offered by the branch.
             - totalManagers (uuid): Total number of managers assigned to the branch.
-            - totalCustomers (uuid): Total number of customers associated with the branch.
+            - totalStylists (uuid): Total number of atylists associated with the branch.
             - totalAppointments (uuid): Total number of appointments booked at the branch.
 
     Example Response:
         {
             "totalServices": 25,
             "totalManagers": 5,
-            "totalCustomers": 120,
+            "totalStylists": 120,
             "totalAppointments": 300
         }
 
@@ -69,9 +70,9 @@ def get_branch_metrics(request, branch_id):
 
     data = {
         "totalServices": branch.services.count(),
-        "totalManagers": 130,     
-        "totalCustomers": 20,    
-        "totalAppointments": 100 
+        "totalStylists": branch.stylists.count(),
+        "totalManagers": random.randint(1, 20),    
+        "totalAppointments": random.randint(50, 200)
     }
     return JsonResponse(data)
 

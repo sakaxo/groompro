@@ -123,23 +123,6 @@ class SecretaryProfile(models.Model):
         verbose_name_plural = "Secretary Profiles"
 
 
-class BarberProfile(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="barber_profile")
-    experience_level = models.CharField(max_length=50, choices=[('junior', 'Junior'), ('senior', 'Senior'), ('master', 'Master')])
-    specialities = models.TextField(blank=True)
-    available = models.BooleanField(default=True)
-    hire_date = models.DateField(null=True, blank=True)
-
-    def __str__(self):
-        return f"Barber Profile: {self.user.get_full_name()}"
-
-    class Meta:
-        verbose_name = "Barber Profile"
-        verbose_name_plural = "Barber Profiles"
-
-
-    
 
 
 class CustomerProfile(models.Model):
@@ -162,7 +145,7 @@ class CustomerProfile(models.Model):
 class Appointment(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='appointments')
-    barber = models.ForeignKey('BarberProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='appointments')
+    # barber = models.ForeignKey('BarberProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='appointments')
     branch = models.ForeignKey('Branch', on_delete=models.CASCADE, related_name='appointments')
     service = models.ForeignKey('Service', on_delete=models.CASCADE, related_name='appointments')
     appointment_time = models.DateTimeField()
@@ -180,7 +163,7 @@ class Appointment(models.Model):
 # Payroll Management Models
 class Payroll(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='payrolls')
+    # barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='payrolls')
     total_earnings = models.DecimalField(max_digits=10, decimal_places=2)
     period_start = models.DateField()
     period_end = models.DateField()
@@ -197,7 +180,7 @@ class Payroll(models.Model):
 # Leave Management Models
 class LeaveRequest(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='leave_requests')
+    # barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='leave_requests')
     start_date = models.DateField()
     end_date = models.DateField()
     status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('approved', 'Approved'), ('denied', 'Denied')], default='pending')
@@ -216,7 +199,7 @@ class LeaveRequest(models.Model):
 class Review(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='reviews')
-    barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='reviews')
+    # barber = models.ForeignKey('BarberProfile', on_delete=models.CASCADE, related_name='reviews')
     rating = models.IntegerField(choices=[(i, i) for i in range(1, 6)])  # 1 to 5 stars
     comments = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -35,6 +35,8 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     default='',
     )
 
+    date_of_birth = models.DateField(null=True, blank=True)
+
     profile_pic = models.ImageField(upload_to='profile_pics/', null=True, blank=True)
 
     
@@ -96,7 +98,16 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         if self.profile_pic:
             return self.profile_pic.url
         # return static("assets/images/users/user-dummy-img.jpg")
-        return "https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
+        return f"https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
+    
+
+    # delete profile pic when user is deleted
+    def delete(self, *args, **kwargs):
+        if self.profile_pic:
+            self.profile_pic.delete()
+        super().delete(*args, **kwargs)
+
+        
 
 
     class Meta:

@@ -28,12 +28,13 @@ urlpatterns = [
   path('api/branch-service/delete/', service_views.delete_branch_service, name='delete_branch_service'),
   path('api/branch-service/edit/<uuid:branch_id>/', service_views.edit_branch_service, name='edit_branch_service'),
 
+  path('api/branch/<uuid:branch_id>/stylists/', stylist_views.get_branch_stylists, name='get_branch_stylists'),
 
   # Manage Stylists
   path('stylists/', stylist_views.stylists, name='stylists'),
   path('stylists/<uuid:stylist_id>/profile/', stylist_views.stylist_profile, name='stylist_profile'),
   path('api/stylists/', stylist_views.get_stylists, name='get_stylists'),
-  # path('api/stylist/create-update/', stylist_views.create_update_stylist, name='create_update_stylist'),
+  path('api/stylist/add/', stylist_views.add_stylist, name='add_stylist'),
   path('api/stylist/delete/', stylist_views.delete_stylist, name='delete_stylist'),
 
 

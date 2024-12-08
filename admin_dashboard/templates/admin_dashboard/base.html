@@ -15,11 +15,8 @@
     <meta charset="utf-8" />
     <title>{{site_name}} - {% block pagetitle %} {% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      content="Premium Multipurpose Admin & Dashboard Template"
-      name="description"
-    />
-    <meta content="Themesbrand" name="author" />
+    <meta content="{{site_name}} - Dashboard" name="description" />
+    <meta content="{{site_name}}" name="author" />
     <!-- App favicon -->
     <link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}" />
 
@@ -104,7 +101,7 @@
                   <span class="d-flex align-items-center">
                     <img
                       class="rounded-circle header-profile-user"
-                      src="{% static 'assets/images/users/user-dummy-img.jpg' %}"
+                      src="{{user.get_profile_pic_url}}"
                       alt="Header Avatar"
                     />
                     <span class="text-start ms-xl-2">

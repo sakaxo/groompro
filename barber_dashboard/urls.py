@@ -11,4 +11,5 @@ urlpatterns = [
     path('reviews/', views.reviews, name='reviews'),
     path('schedule/', views.schedule, name='schedule'),
     path('profile/', views.profile, name='profile'),
+    path('profile-setting/', views.profile_settings, name='profile_settings'),
 ]

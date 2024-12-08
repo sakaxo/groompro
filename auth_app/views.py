@@ -16,12 +16,18 @@ def login_view(request):
         if user is not None:
             login(request, user)
 
-            if user.is_superadmin():
+            if user.is_superadmin() or user.is_staff_member():
                 url = reverse('admin_app:dashboard')
                 return JsonResponse({'success': True, 'redirect_url': url})
-            else:
+            
+            elif user.is_stylist():
                 url = reverse('barber:dashboard')
                 return JsonResponse({'success': True, 'redirect_url': url})
+            
+            else:
+                url = reverse('customer:dashboard')
+                return JsonResponse({'success': True, 'redirect_url': url})
+
             
         else:
             return JsonResponse({'success': False, 'message': 'Invalid email or password'})

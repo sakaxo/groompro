@@ -194,3 +194,4 @@ class StylistProfile(models.Model):
         verbose_name = "Stylist Profile"
         verbose_name_plural = "Stylist Profiles"
         db_table = "stylist_profile"
+        ordering = ['-user__date_joined']
