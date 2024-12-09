@@ -42,19 +42,11 @@ urlpatterns = [
 # from below here is not implemented yet
 
     # Manage Customers
-  path('users/customers/', other_views.manage_customers, name='manage_customers'),
+  path('customers/', other_views.customers, name='customers'),
   
   # Manage Managers
-  path('users/managers/', other_views.manage_managers, name='manage_managers'),
-  
-  path('api/users/', other_views.get_users_by_role, name='get_users_by_role'),
-  path('api/delete-user/', other_views.delete_user, name='delete_user'),
-
-  # yet to be implemented
-
-  # Add/Edit/Delete Users
-  path('users/add/', other_views.add_user, name='add_user'),
-  path('users/edit/<int:user_id>/', other_views.edit_user, name='edit_user'),
+  path('managers/', other_views.managers, name='managers'),
+  path('staff-users/', other_views.staff_users, name='staff_users'),
   
   path('appointments/', other_views.appointments, name='appointments'),
   path('leave-management/', other_views.leave_management, name='leave_management'),

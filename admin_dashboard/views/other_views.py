@@ -36,105 +36,23 @@ def dashboard(request):
 
 
 # Manage Customers
-def manage_customers(request):
-    context = {'role': 'customer'}
-    return render(request, 'admin_dashboard/pages/manage_people.html', context)
+def customers(request):
+    return render(request, 'admin_dashboard/pages/customers.html')
 
 # Manage Managers
-def manage_managers(request):
+def managers(request):
     context = {'role': 'branch_manager'}
-    return render(request, 'admin_dashboard/pages/manage_people.html', context)
+    return render(request, 'admin_dashboard/pages/managers.html', context)
 
 
-
-@require_GET
-def get_users_by_role(request):
-    role = request.GET.get('role', None)
-    search = request.GET.get('search', '')
-
-    if not role:
-        return JsonResponse({'error': 'Role parameter is required'}, status=400)
-
-    # Filter users by role and search query
-    users = User.objects.filter(
-        Q(first_name__icontains=search) |
-        Q(last_name__icontains=search) |
-        Q(email__icontains=search)
-    )
-
-    # Prepare user data with human-readable role
-    users_list = [{
-        'id': user.id,
-        'first_name': user.first_name,
-        'last_name': user.last_name,
-        'email': user.email,
-        # 'role': user.get_role_display(),  # Human-readable role
-        'is_active': user.is_active
-    } for user in users]
-
-    return JsonResponse({'users': users_list})
+def staff_users(request):
+    context = {'role': 'branch_manager'}
+    return render(request, 'admin_dashboard/pages/staff_users.html', context)
 
 
 
 
-@require_POST
-def delete_user(request):
-    """ Delete a user """
 
-    user_id = request.POST.get('user_id')
-
-    if not user_id:
-        return JsonResponse({'success': False, 'message': 'User ID is required'}, status=400)
-
-    try:
-        user = User.objects.get(id=user_id)
-        user.delete()
-        return JsonResponse({'success': True, 'message': 'User deleted successfully'})
-    
-    except User.DoesNotExist:
-        return JsonResponse({'success': True, 'message': 'User does not exist'}, status=404)
-    
-    except Exception as e:
-        return JsonResponse({'success': False, 'message': str(e)}, status=500)
-
-
-
-
-# Add/Edit/Delete Users (without Django forms)
-def add_user(request):
-    if request.method == 'POST':
-        first_name = request.POST.get('first_name')
-        last_name = request.POST.get('last_name')
-        email = request.POST.get('email')
-        role = request.POST.get('role')
-        password = request.POST.get('password')
-
-        user = User(first_name=first_name, last_name=last_name, email=email)
-        user.set_password(password)
-        user.save()
-
-        messages.success(request, 'User added successfully!')
-        return redirect('manage_customers')  # Redirect to customers by default
-    
-    return render(request, 'admin_dashboard/pages/add_user.html')
-
-def edit_user(request, user_id):
-    user = get_object_or_404(User, pk=user_id)
-    if request.method == 'POST':
-        user.first_name = request.POST.get('first_name')
-        user.last_name = request.POST.get('last_name')
-        user.email = request.POST.get('email')
-        # user.role = request.POST.get('role')
-
-        if request.POST.get('password'):
-            user.set_password(request.POST.get('password'))
-
-        user.save()
-        messages.success(request, 'User updated successfully!')
-        return redirect('manage_customers')  # Redirect to customers by default
-    
-    context = {'user': user}
-    return render(request, 'admin_dashboard/pages/edit_user.html', context)
 
 
 
