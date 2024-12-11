@@ -25,15 +25,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     first_name = models.CharField(max_length=30)
     last_name = models.CharField(max_length=30)
     phone_number = models.CharField(max_length=15, unique=True)
-    gender = models.CharField(
-        max_length=10, 
-        choices=[
-        ('male', "Male"),
-        ('female', "Female"),
-        ('other', "Other"),
-    ], 
-    default='',
-    )
+    gender = models.CharField(max_length=10, default='', blank=True)
 
     date_of_birth = models.DateField(null=True, blank=True)
 

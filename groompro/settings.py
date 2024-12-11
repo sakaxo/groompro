@@ -168,3 +168,10 @@ SALON_SPECIALTIES =  [
         'Permanent Waves', 'Straightening', 'Facial', 'Eyebrow Shaping', 
         'Makeup', 'Threading', 'Waxing', 'Massage'
         ]
+
+
+GENGER_CHOICES = [
+    "Male",
+    "Female",
+    "Other"
+]

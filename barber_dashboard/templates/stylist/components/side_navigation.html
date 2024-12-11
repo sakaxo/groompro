@@ -16,9 +16,9 @@
       <ul class="navbar-nav" id="navbar-nav">
         <li class="menu-title"><span data-key="t-menu">Menu</span></li>
 
-        <!-- Barber Dashboard Overview -->
+        <!-- Stylist Dashboard Overview -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:dashboard' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:dashboard' %}">
             <i class="ri-dashboard-2-line"></i>
             <span data-key="t-dashboard">Dashboard Overview</span>
           </a>
@@ -26,7 +26,7 @@
 
         <!-- Manage Appointments -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:appointments' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:appointments' %}">
             <i class="ri-calendar-line"></i>
             <span data-key="t-appointments">My Appointments</span>
           </a>
@@ -34,7 +34,7 @@
 
         <!-- View Earnings -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:earnings' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:earnings' %}">
             <i class="ri-money-dollar-circle-line"></i>
             <span data-key="t-earnings">Earnings</span>
           </a>
@@ -44,7 +44,7 @@
         <li class="nav-item">
           <a
             class="nav-link menu-link"
-            href="{% url 'barber:leave_requests' %}"
+            href="{% url 'stylist:leave_requests' %}"
           >
             <i class="ri-time-line"></i>
             <span data-key="t-leave-requests">Leave Requests</span>
@@ -53,7 +53,7 @@
 
         <!-- Customer Reviews -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:reviews' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:reviews' %}">
             <i class="ri-star-line"></i>
             <span data-key="t-reviews">Customer Reviews</span>
           </a>
@@ -61,7 +61,7 @@
 
         <!-- Schedule Management -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:schedule' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:schedule' %}">
             <i class="ri-calendar-check-line"></i>
             <span data-key="t-schedule">Schedule Management</span>
           </a>
@@ -69,7 +69,7 @@
 
         <!-- Profile Settings -->
         <li class="nav-item">
-          <a class="nav-link menu-link" href="{% url 'barber:profile' %}">
+          <a class="nav-link menu-link" href="{% url 'stylist:profile' %}">
             <i class="ri-user-settings-line"></i>
             <span data-key="t-profile">Profile</span>
           </a>

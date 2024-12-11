@@ -1,4 +1,4 @@
-{% extends 'barber/base.html' %}
+{% extends 'stylist/base.html' %}
 <!--  -->
 {% block pagetitle %}Profile{% endblock %}
 <!--  -->
@@ -148,7 +148,7 @@
 
           <div class="flex-shrink-0">
             <a
-              href="{% url 'barber:profile_settings' %}"
+              href="{% url 'stylist:profile_settings' %}"
               class="btn btn-success"
               ><i class="ri-edit-box-line align-bottom"></i> Edit Profile</a
             >

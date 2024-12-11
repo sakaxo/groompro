@@ -58,48 +58,6 @@ function configureDeleteModal(recordType, recordId, deleteUrl) {
   $("#deleteRecordModal").modal("show");
 }
 
-// function deleteRecord(callback) {
-//   var btn = $("#deleteRecordModal #deleteRecordBtn");
-//   var deleting = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Deleting...`;
-
-//   // Disable the delete button
-//   btn.prop("disabled", true);
-//   btn.html(deleting);
-
-//   var formData = $("#deleteForm").serialize();
-
-//   const deleteUrl = $("#deleteForm").attr("action");
-
-//   // Send an AJAX request to delete the record
-//   $.ajax({
-//     url: deleteUrl,
-//     type: "POST",
-//     data: formData,
-
-//     success: function (response) {
-//       btn.prop("disabled", false);
-//       btn.text("Yes, Delete it");
-
-//       if (response.success) {
-//         callback();
-//         showNotification(response.message, true);
-//         $("#deleteRecordModal").modal("hide");
-//       } else {
-//         showNotification(response.message, false);
-//       }
-//     },
-
-//     error: function (error) {
-//       btn.prop("disabled", false);
-//       btn.text("Yes, Delete it");
-
-//       const errorMessage = error.responseJSON.message || "An error occurred";
-
-//       showNotification(errorMessage, false);
-//     },
-//   });
-// }
-
 function deleteRecord(callbacks) {
   if (!Array.isArray(callbacks)) {
     callbacks = [callbacks]; // Wrap a single callback in an array

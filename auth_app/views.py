@@ -21,7 +21,7 @@ def login_view(request):
                 return JsonResponse({'success': True, 'redirect_url': url})
             
             elif user.is_stylist():
-                url = reverse('barber:dashboard')
+                url = reverse('stylist:dashboard')
                 return JsonResponse({'success': True, 'redirect_url': url})
             
             else:

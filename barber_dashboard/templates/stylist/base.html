@@ -120,7 +120,7 @@
                   <h6 class="dropdown-header">
                     Welcome {{user.get_short_name}}!
                   </h6>
-                  <a class="dropdown-item" href="{% url 'barber:profile' %}"
+                  <a class="dropdown-item" href="{% url 'stylist:profile' %}"
                     ><i
                       class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"
                     ></i>
@@ -237,6 +237,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <!-- custom js -->
-    <!-- <script src="{% static 'admin_app/js/custom.js' %}" defer></script> -->
+    <script src="{% static 'assets/custom/js/general.js' %}"></script>
+    {% block pageScripts %} {% endblock pageScripts %}
   </body>
 </html>

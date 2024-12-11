@@ -79,9 +79,9 @@
         </label>
         <select name="gender" id="gender" class="form-control" required>
           <option value="" selected disabled>Choose...</option>
-          <option value="Male">Male</option>
-          <option value="Female">Female</option>
-          <option value="Other">Other</option>
+          {% for gender in gender_choices %}
+          <option value="{{gender}}">{{gender}}</option>
+          {% endfor %}
         </select>
       </div>
     </div>
@@ -101,7 +101,7 @@
     <!--end col-->
     <div class="col-lg-12">
       <div class="mb-3">
-        <label for="skills" class="form-label">Skills</label>
+        <label for="skills" class="form-label">Skills/Specialties</label>
         <select
           class="form-control"
           name="skills"
@@ -122,85 +122,32 @@
       </div>
     </div>
     <!--end col-->
-    <div class="col-lg-6">
+
+    <div class="col-lg-12">
       <div class="mb-3">
-        <label for="designationInput" class="form-label">Designation</label>
+        <label for="address" class="form-label">Address</label>
         <input
           type="text"
           class="form-control"
-          id="designationInput"
-          placeholder="Designation"
-          value="Lead Designer / Developer"
-        />
-      </div>
-    </div>
-    <!--end col-->
-    <div class="col-lg-6">
-      <div class="mb-3">
-        <label for="websiteInput1" class="form-label">Website</label>
-        <input
-          type="text"
-          class="form-control"
-          id="websiteInput1"
-          placeholder="www.example.com"
-          value="www.velzon.com"
-        />
-      </div>
-    </div>
-    <!--end col-->
-    <div class="col-lg-4">
-      <div class="mb-3">
-        <label for="cityInput" class="form-label">City</label>
-        <input
-          type="text"
-          class="form-control"
-          id="cityInput"
-          placeholder="City"
-          value="California"
-        />
-      </div>
-    </div>
-    <!--end col-->
-    <div class="col-lg-4">
-      <div class="mb-3">
-        <label for="countryInput" class="form-label">Country</label>
-        <input
-          type="text"
-          class="form-control"
-          id="countryInput"
-          placeholder="Country"
-          value="United States"
-        />
-      </div>
-    </div>
-    <!--end col-->
-    <div class="col-lg-4">
-      <div class="mb-3">
-        <label for="zipcodeInput" class="form-label">Zip Code</label>
-        <input
-          type="text"
-          class="form-control"
-          minlength="5"
-          maxlength="6"
-          id="zipcodeInput"
-          placeholder="Enter zipcode"
-          value="90011"
+          id="address"
+          placeholder="Enter address"
+          value="{{stylist.address}}"
+          name="address"
+          required
         />
       </div>
     </div>
     <!--end col-->
     <div class="col-lg-12">
       <div class="mb-3 pb-2">
-        <label for="exampleFormControlTextarea" class="form-label"
-          >Description</label
-        >
+        <label for="bio" class="form-label">Bio</label>
         <textarea
           class="form-control"
-          id="exampleFormControlTextarea"
-          placeholder="Enter your description"
+          id="bio"
+          placeholder="Enter your bio"
           rows="3"
         >
-Hi I'm Anna Adame,It will be as simple as Occidental; in fact, it will be Occidental. To an English person, it will seem like simplified English, as a skeptical Cambridge friend of mine told me what Occidental is European languages are members of the same family.</textarea
+{{stylist.bio}}</textarea
         >
       </div>
     </div>

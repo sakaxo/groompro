@@ -1,4 +1,5 @@
-{% extends 'barber/base.html' %}
+{% extends 'stylist/base.html' %} {% load static %}
+
 <!--  -->
 {% block pagetitle %}Profile Settings{% endblock %}
 <!--  -->
@@ -100,7 +101,14 @@
               <h5 class="card-title mb-0">Portfolio</h5>
             </div>
           </div>
-          <form action="" id="socialMediaLinksForm">
+          <form
+            action="{% url 'stylist:update_social_media_links' %}"
+            id="socialMediaHandleForm"
+            method="POST"
+            novalidate
+            class="needs-validation"
+          >
+            {% csrf_token %}
             <div class="mb-3 d-flex">
               <div class="avatar-xs d-block flex-shrink-0 me-3">
                 <span
@@ -113,8 +121,10 @@
                 type="text"
                 class="form-control"
                 id="instagram_handle"
-                placeholder="@instagram_handle"
+                placeholder="instagram handle"
                 value="{{stylist.instagram_handle}}"
+                name="instagram_handle"
+                required
               />
             </div>
             <div class="mb-3 d-flex">
@@ -129,8 +139,9 @@
                 type="text"
                 class="form-control"
                 id="twitter_handle"
-                placeholder="@twitter_handle"
+                placeholder="twitter handle"
                 value="{{stylist.twitter_handle}}"
+                name="twitter_handle"
               />
             </div>
             <div class="mb-3 d-flex">
@@ -145,12 +156,17 @@
                 type="text"
                 class="form-control"
                 id="tiktok_handle"
-                placeholder="@tiktok_handle"
+                placeholder="tiktok handle"
                 value="{{stylist.tiktok_handle}}"
+                name="tiktok_handle"
               />
             </div>
             <div class="mt-3">
-              <button class="btn btn-sm btn-success px-3" role="button">
+              <button
+                class="btn btn-sm btn-success px-3"
+                role="button"
+                type="submit"
+              >
                 Save
               </button>
             </div>
@@ -236,3 +252,7 @@
   <!--end row-->
 </div>
 {% endblock %}
+<!--  -->
+{% block pageScripts %}
+<script src="{% static 'stylist/js/profile_settings.js' %}"></script>
+{% endblock pageScripts %}
