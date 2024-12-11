@@ -8,7 +8,7 @@ urlpatterns = [
 
   # Branches management
   path('branches/', branch_views.branches, name='branches'),
-  path('branchs/<slug:slug>/', branch_views.manage_branch, name='manage_branch'),
+  path('branches/<slug:slug>/', branch_views.manage_branch, name='manage_branch'),
   path('api/branches/', branch_views.branch_list, name='branch_list'),
   path('api/branch/create-update/', branch_views.create_update_branch, name='create_update_branch'),
   path('api/branch/delete/', branch_views.delete_branch, name='delete_branch'),

@@ -8,6 +8,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.contrib import messages
 from django.db.models import Q
+from barber_dashboard.models import StylistProfile
 
 
 User = get_user_model()
@@ -18,9 +19,11 @@ def dashboard(request):
     """ Dashboard view """
 
     total_users = CustomUser.objects.count()
-    total_stylists = CustomUser.objects.count()
+
+    total_stylists = StylistProfile.objects.count()
     total_branches = Branch.objects.count()
     total_services = Service.objects.count()
+    
     total_appointments = Appointment.objects.count()
 
     context = {

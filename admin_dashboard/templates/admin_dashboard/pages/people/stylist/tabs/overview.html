@@ -38,6 +38,12 @@
                 <td class="text-muted">{{stylist.user.email}}</td>
               </tr>
               <tr>
+                <th class="ps-0" scope="row">Birth Date :</th>
+                <td class="text-muted">
+                  {{stylist.user.date_of_birth|default:"Not Provided"}}
+                </td>
+              </tr>
+              <tr>
                 <th class="ps-0" scope="row">Address :</th>
                 <td class="text-muted">
                   {{stylist.address|default:"Not Provided"}}
@@ -57,7 +63,7 @@
     <!-- portfolia -->
     <div class="card">
       <div class="card-body">
-        <h5 class="card-title mb-4">Social Media Portfolio</h5>
+        <h5 class="card-title mb-4">Portfolio</h5>
         <div class="d-flex flex-wrap gap-2">
           <!-- prettier-ignore -->
           {% with stylist.get_social_media_links as social_links %}
@@ -122,7 +128,11 @@
                 <p class="mb-1">Branch Name :</p>
                 <h6 class="text-truncate mb-0">
                   {% if stylist.branch %}
-                  <a href="#"> {{ stylist.branch.name }} </a>
+                  <a
+                    href="{% url 'admin_app:manage_branch' stylist.branch.slug %}"
+                  >
+                    {{ stylist.branch.name }}
+                  </a>
                   <div class="ps-2">
                     <small>
                       <i class="ri-mail-line"></i> {{ stylist.branch.email }}

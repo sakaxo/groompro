@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.conf import settings
 
 # Barber Dashboard Overview
 def dashboard(request):
@@ -24,9 +25,16 @@ def reviews(request):
 def schedule(request):
     return render(request, 'barber/pages/schedule.html')
 
+
 # Profile Settings
 def profile(request):
-    return render(request, 'barber/pages/profile.html')
+    stylist = request.user.stylist_profile
+    return render(request, 'barber/pages/profile/profile.html',{"stylist": stylist})
 # Profile Settings
-def profile_settings(request):
-    return render(request, 'barber/pages/profile_settings.html')
+def profile_settings(request):    
+
+    context ={
+        "stylist":request.user.stylist_profile,
+        "all_specialties": settings.SALON_SPECIALTIES
+    }
+    return render(request, 'barber/pages/profile/profile_settings.html', context )

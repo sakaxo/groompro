@@ -97,8 +97,8 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         """
         if self.profile_pic:
             return self.profile_pic.url
-        # return static("assets/images/users/user-dummy-img.jpg")
-        return f"https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
+        return static("assets/images/users/user-dummy-img.jpg")
+        # return f"https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
     
 
     # delete profile pic when user is deleted

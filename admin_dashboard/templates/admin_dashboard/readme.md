@@ -1,23 +1,3 @@
-Thanks for the clarification! It seems like "Academic Year & Term Management" and "Exams" were mistakenly added from an earlier educational system context. Since you're focused on a barber/shop management system, they are irrelevant.
-
-Here’s the revised Superuser/Admin Dashboard Navigation based on the updated URLs, along with the proper ordering to help you complete each section:
-
-1. Dashboard (/admin/dashboard)
-   Priority: High
-   Content: This is the central hub for the admin. Include a summary of key metrics such as total users, branches, services, appointments, earnings, and staff performance.
-
-2. Manage Users (/admin/users)
-   Priority: High
-   Content: Admin should be able to manage all users (superadmins, branch managers, barbers, secretaries, and customers). Include CRUD functionality.
-
-3. Manage Branches (/admin/branches)
-   Priority: High
-   Content: Admin can view, add, update, and delete branches. Include branch-specific settings such as contact info, services offered, and staff.
-
-4. Service Management (/admin/services)
-   Priority: High
-   Content: Manage services offered at each branch. Admin can define global services, set base prices, and customize services for individual branches.
-
 5. Appointments (/admin/appointments)
    Priority: Medium
    Content: Manage all appointments across branches. The admin should have access to details like customer info, barber info, appointment time, status (pending, completed, canceled).

@@ -1,6 +1,7 @@
 from django.db import models
 import uuid
 from django.contrib.auth import get_user_model
+from django.templatetags.static import static
 
 User = get_user_model()
 
@@ -32,6 +33,8 @@ class StylistProfile(models.Model):
         related_name="stylists",
         help_text="The branch where the stylist works."
     )
+    profile_bg = models.ImageField(upload_to='profile_backgrounds/', null=True, blank=True)
+    
     experience_level = models.CharField(
         max_length=50,
         choices=EXPERIENCE_LEVEL_CHOICES
@@ -160,8 +163,10 @@ class StylistProfile(models.Model):
         links = {}
         if self.instagram_handle:
             links['Instagram'] = f"https://instagram.com/{self.instagram_handle}"
+            
         if self.twitter_handle:
             links['Twitter'] = f"https://twitter.com/{self.twitter_handle}"
+
         if self.tiktok_handle:
             links['TikTok'] = f"https://tiktok.com/@{self.tiktok_handle}"
         return links
@@ -189,6 +194,21 @@ class StylistProfile(models.Model):
 
     def get_full_name(self):
         return self.user.get_full_name()
+    
+    def get_profile_bg_url(self):
+        """
+        Returns the URL of the stylist's profile bg picture. If no profile bg picture is available, 
+        it falls back to a static default image.
+        """
+        if self.profile_bg:
+            return self.profile_bg.url
+        return static("assets/images/stylist-profile-bg.jpeg")
+    
+     # delete profile bg when stylist is deleted
+    def delete(self, *args, **kwargs):
+        if self.profile_bg:
+            self.profile_bg.delete()
+        super().delete(*args, **kwargs)
 
     class Meta:
         verbose_name = "Stylist Profile"

@@ -159,3 +159,12 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+SALON_SPECIALTIES =  [
+        'Haircut', 'Beard Trim', 'Coloring', 'Shampoo', 'Manicure', 
+        'Pedicure', 'Blowout', 'Hair Styling', 'Hair Extensions', 
+        'Scalp Treatment', 'Keratin Treatment', 'Balayage', 'Highlights', 
+        'Permanent Waves', 'Straightening', 'Facial', 'Eyebrow Shaping', 
+        'Makeup', 'Threading', 'Waxing', 'Massage'
+        ]

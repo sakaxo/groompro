@@ -44,7 +44,7 @@ function fetchBranches(search = "") {
               <td>${branch.phone}</td>
               <td>${branch.created_at}</td>
               <td>
-                <a href="/admin-app/branchs/${
+                <a href="/admin-app/branches/${
                   branch.slug
                 }" class="btn btn-sm btn-info">Manage</a>
                 <button class="btn btn-sm btn-primary"  onclick="openBranchModal({ 
