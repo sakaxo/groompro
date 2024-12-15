@@ -15,6 +15,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
             ('superadmin', 'Super Admin'),  # Top-level system users
             ('staff', 'Staff'),  # Branch-level employees
             ('stylist', 'Stylist'),  # Salon stylists
+            ('branch_manager', 'Branch Manager'),  # Branch managers
             ('customer', 'Customer'),  # Salon customers
         ],
         default='customer',  
@@ -58,6 +59,9 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     def is_stylist(self):
         return self.user_type == 'stylist'
+    
+    def is_branch_manager(self):
+        return self.user_type == 'branch_manager'
 
     def is_customer(self):
         return self.user_type == 'customer'
@@ -89,8 +93,8 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
         """
         if self.profile_pic:
             return self.profile_pic.url
-        return static("assets/images/users/user-dummy-img.jpg")
-        # return f"https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
+        # return static("assets/images/users/user-dummy-img.jpg")
+        return f"https://ui-avatars.com/api/?name={self.get_full_name()}&background=random"
     
 
     # delete profile pic when user is deleted

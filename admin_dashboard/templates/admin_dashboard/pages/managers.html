@@ -1,10 +1,9 @@
-{% extends 'admin_dashboard/base.html' %}
+{% extends 'admin_dashboard/base.html' %} {% load static %}
 <!--  -->
-{% block pagetitle %}Managers{% endblock %}
+{% block pagetitle %}Manage Branch Managers{% endblock %}
 <!--  -->
 {% block content %}
 
-<!-- Add User Button and Other Actions -->
 <div class="card">
   <div class="card-header">
     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -12,7 +11,7 @@
         <button
           class="btn btn-primary add-btn"
           data-bs-toggle="modal"
-          data-bs-target="#addUserModal"
+          data-bs-target="#createBranchManagerModal"
         >
           <i class="ri-add-fill me-1 align-bottom"></i> Add Manager
         </button>
@@ -27,14 +26,14 @@
 </div>
 
 <!-- Search and Filters -->
-<div class="card" id="userList">
+<div class="card">
   <div class="card-header">
     <div class="row g-2">
       <div class="col-md-3">
         <div class="search-box">
           <input
-            type="search"
-            id="searchInput"
+            type="text"
+            id="searchManager"
             class="form-control search"
             placeholder="Search..."
           />
@@ -54,14 +53,14 @@
               <th scope="col">#</th>
               <th scope="col">Name</th>
               <th scope="col">Email</th>
-              <th scope="col">Role</th>
-              <th scope="col">Status</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Branches</th>
               <th scope="col">Action</th>
             </tr>
           </thead>
-          <tbody id="usersTableBody">
+          <tbody id="managerTableBody">
             <tr>
-              <td colspan="6" class="text-center py-3">
+              <td colspan="7" class="text-center py-3">
                 <div class="spinner-border text-primary" role="status">
                   <span class="visually-hidden">Loading...</span>
                 </div>
@@ -74,4 +73,131 @@
   </div>
 </div>
 
+<div
+  class="modal fade"
+  id="createBranchManagerModal"
+  tabindex="-1"
+  aria-labelledby="createBranchManagerModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Form with validation classes -->
+      <form
+        id="addBranchManagerForm"
+        class="needs-validation"
+        novalidate
+        action="{% url 'admin_app:add_manager' %}"
+      >
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="createBranchManagerModalLabel">
+            Add Branch Manager
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="branches" class="form-label">
+              Branches
+              <span class="text-danger">*</span>
+            </label>
+            <select
+              class="form-select"
+              id="branches"
+              name="branch_ids"
+              multiple
+              required
+            >
+              {% for branch in branches %}
+              <option value="{{ branch.id }}">{{ branch.name }}</option>
+              {% endfor %}
+            </select>
+            <div class="invalid-feedback">
+              Please select at least one branch.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="firstName" class="form-label">
+              First Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="firstName"
+              name="first_name"
+              required
+            />
+            <div class="invalid-feedback">First name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="lastName" class="form-label">
+              Last Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="lastName"
+              name="last_name"
+              required
+            />
+            <div class="invalid-feedback">Last name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              Email
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+            />
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label">
+              Phone Number
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="phoneNumber"
+              name="phone_number"
+              required
+            />
+            <div class="invalid-feedback">Phone number is required.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 {% endblock %}
+<!--  -->
+{% block pageScripts %}
+<script src="{% static 'admin_dashboard/js/managers.js' %}"></script>
+{% endblock pageScripts %}

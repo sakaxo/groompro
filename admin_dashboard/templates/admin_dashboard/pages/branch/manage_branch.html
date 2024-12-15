@@ -10,6 +10,7 @@
   data-unassociated-services-url="{% url 'admin_app:get_unassociated_services_for_branch' branch.id %}"
   data-branch-services-url="{% url 'admin_app:get_branch_services' branch.id %}"
   data-branch-stylists-url="{% url 'admin_app:get_branch_stylists' branch.id %}"
+  data-branch-managers-url="{% url 'admin_app:get_branch_managers' branch.id %}"
   data-branch-metrics-url="{% url 'admin_app:get_branch_metrics' branch.id %}"
 >
   <div class="card-body">
@@ -157,4 +158,5 @@
 <script src="{% static 'admin_dashboard/js/branch_metrics.js' %}"></script>
 <script src="{% static 'admin_dashboard/js/branch_services.js' %}"></script>
 <script src="{% static 'admin_dashboard/js/branch_stylists.js' %}"></script>
+<script src="{% static 'admin_dashboard/js/branch_managers.js' %}"></script>
 {% endblock pageScripts %}

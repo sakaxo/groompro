@@ -1,24 +1,25 @@
 from django.views.decorators.http import require_GET, require_POST
-from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import render, get_object_or_404
 from core_app.models import Branch, Service, Appointment
-from django.contrib.auth import get_user_model
-from login_required import login_not_required
 from auth_app.models import CustomUser
-from django.http import JsonResponse
-from django.shortcuts import render
-from django.contrib import messages
 from django.db.models import Q
 from barber_dashboard.models import StylistProfile
+
+
+from django.views.decorators.csrf import csrf_exempt
+from django.core.exceptions import ValidationError
+
+from admin_dashboard.validation.staff_users import validate_user_data
+from django.contrib.auth import get_user_model
 
 
 User = get_user_model()
 
 # Dashboard
-# @login_not_required
 def dashboard(request):
     """ Dashboard view """
 
-    total_users = CustomUser.objects.count()
+    total_users = CustomUser.objects.filter(user_type='staff').count()
 
     total_stylists = StylistProfile.objects.count()
     total_branches = Branch.objects.count()
@@ -41,22 +42,6 @@ def dashboard(request):
 # Manage Customers
 def customers(request):
     return render(request, 'admin_dashboard/pages/customers.html')
-
-# Manage Managers
-def managers(request):
-    context = {'role': 'branch_manager'}
-    return render(request, 'admin_dashboard/pages/managers.html', context)
-
-
-def staff_users(request):
-    context = {'role': 'branch_manager'}
-    return render(request, 'admin_dashboard/pages/staff_users.html', context)
-
-
-
-
-
-
 
 
 # Appointments Management

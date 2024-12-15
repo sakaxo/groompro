@@ -71,7 +71,7 @@ def get_branch_metrics(request, branch_id):
     data = {
         "totalServices": branch.services.count(),
         "totalStylists": branch.stylists.count(),
-        "totalManagers": random.randint(1, 20),    
+        "totalManagers": branch.managers.count(),    
         "totalAppointments": random.randint(50, 200)
     }
     return JsonResponse(data)

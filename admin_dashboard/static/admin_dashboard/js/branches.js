@@ -56,7 +56,9 @@ function fetchBranches(search = "") {
                   })">Edit</button>
                 <button class="btn btn-sm btn-danger"  onclick="configureDeleteModal('Branch', '${
                   branch.id
-                }', '/admin-app/api/branch/delete/')">Delete</button>
+                }', '/admin-app/api/branch/delete/')">
+                Delete
+                </button>
               </td>
             </tr>`
           );

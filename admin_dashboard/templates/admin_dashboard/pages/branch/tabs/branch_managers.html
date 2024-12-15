@@ -1,4 +1,27 @@
+<!-- Branch Managers -->
 <div class="bg-light container py-3">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <a
+        href="javascript:void(0);"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#createBranchManagerModal"
+      >
+        <i class="ri-tools-line me-1 align-bottom"></i> Add Manager
+      </a>
+
+      <div class="search-box">
+        <input
+          type="text"
+          class="form-control search"
+          placeholder="Search..."
+          id="searchBranchManagers"
+        />
+        <i class="ri-search-line search-icon"></i>
+      </div>
+    </div>
+  </div>
   <!-- Managers List -->
   <div class="card">
     <div class="card-body">
@@ -9,38 +32,120 @@
             <tr>
               <th scope="col">#</th>
               <th scope="col">Name</th>
-              <th scope="col">Branch</th>
               <th scope="col">Email</th>
               <th scope="col">Phone</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody id="managersTableBody">
-            <tr>
-              <td>1</td>
-              <td>John Doe</td>
-              <td>Branch A</td>
-              <td>john.doe@example.com</td>
-              <td>+1 (123) 456-7890</td>
-              <td>
-                <button class="btn btn-primary btn-sm">Edit</button>
-                <button class="btn btn-danger btn-sm">Delete</button>
-              </td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Jane Smith</td>
-              <td>Branch B</td>
-              <td>jane.smith@example.com</td>
-              <td>+1 (098) 765-4321</td>
-              <td>
-                <button class="btn btn-primary btn-sm">Edit</button>
-                <button class="btn btn-danger btn-sm">Delete</button>
-              </td>
-            </tr>
+            <!-- Branch Managers will be rendered here -->
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="createBranchManagerModal"
+  tabindex="-1"
+  aria-labelledby="createBranchManagerModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Form with validation classes -->
+      <form
+        id="addManagerForm"
+        class="needs-validation"
+        novalidate
+        action="{% url 'admin_app:add_manager' %}"
+      >
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title" id="createBranchManagerModalLabel">
+            Add Manager
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="branch_ids" value="{{branch.id}}" />
+          <div class="mb-3">
+            <label for="firstName" class="form-label">
+              First Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="firstName"
+              name="first_name"
+              required
+            />
+            <div class="invalid-feedback">First name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="lastName" class="form-label">
+              Last Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="lastName"
+              name="last_name"
+              required
+            />
+            <div class="invalid-feedback">Last name is required.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              Email
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+            />
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label">
+              Phone Number
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="phoneNumber"
+              name="phone_number"
+              required
+            />
+            <div class="invalid-feedback">Phone number is required.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

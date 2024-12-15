@@ -1,4 +1,4 @@
-{% extends 'admin_dashboard/base.html' %}
+{% extends 'admin_dashboard/base.html' %} {% load static %}
 <!--  -->
 {% block pagetitle %}Staff Users{% endblock %}
 <!--  -->
@@ -11,30 +11,30 @@
       <div class="flex-grow-1">
         <button
           class="btn btn-primary add-btn"
-          data-bs-toggle="modal"
-          data-bs-target="#addUserModal"
+          data-bs-toggle="tooltip"
+          title="Add New User"
         >
-          <i class="ri-add-fill me-1 align-bottom"></i> Add staff_users
+          <i class="ri-add-fill me-1 align-bottom"></i> Add New
         </button>
       </div>
-      <div class="flex-shrink-0">
+      <!-- <div class="flex-shrink-0">
         <div class="hstack text-nowrap gap-2">
           <button class="btn btn-soft-primary">Import</button>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 </div>
 
 <!-- Search and Filters -->
-<div class="card" id="userList">
+<div class="card">
   <div class="card-header">
     <div class="row g-2">
       <div class="col-md-3">
         <div class="search-box">
           <input
-            type="search"
-            id="searchInput"
+            type="text"
+            id="searchUser"
             class="form-control search"
             placeholder="Search..."
           />
@@ -54,12 +54,12 @@
               <th scope="col">#</th>
               <th scope="col">Name</th>
               <th scope="col">Email</th>
-              <th scope="col">Role</th>
+              <th scope="col">Phone Number</th>
               <th scope="col">Status</th>
               <th scope="col">Action</th>
             </tr>
           </thead>
-          <tbody id="usersTableBody">
+          <tbody id="userTableBody">
             <tr>
               <td colspan="6" class="text-center py-3">
                 <div class="spinner-border text-primary" role="status">
@@ -74,4 +74,129 @@
   </div>
 </div>
 
+<!-- Add/Edit User Modal -->
+<div
+  class="modal fade"
+  id="addUserModal"
+  tabindex="-1"
+  aria-labelledby="addUserModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addUserModalLabel">Add New User</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form
+        id="addEditUserForm"
+        method="post"
+        action="{% url 'admin_app:create_update_user' %}"
+        class="needs-validation"
+        novalidate
+      >
+        {% csrf_token %}
+        <input type="hidden" name="user_id" id="userId" />
+        <!-- For updates -->
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              Email
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="Enter email"
+              required
+            />
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="first_name" class="form-label">
+              First Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="first_name"
+              name="first_name"
+              placeholder="Enter first name"
+              required
+            />
+            <div class="invalid-feedback">First name is required.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="last_name" class="form-label">
+              Last Name
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="last_name"
+              name="last_name"
+              placeholder="Enter last name"
+              required
+            />
+            <div class="invalid-feedback">Last name is required.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone_number" class="form-label">
+              Phone Number
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              id="phone_number"
+              name="phone_number"
+              placeholder="Enter phone number"
+              required
+            />
+            <div class="invalid-feedback">Phone number is required.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="gender" class="form-label">
+              Gender
+              <span class="text-danger">*</span>
+            </label>
+            <select class="form-select" id="gender" name="gender" required>
+              <option value="" selected disabled>Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="invalid-feedback">Please select a gender.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary" id="modalSubmitButton">
+            Add User
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 {% endblock %}
+<!--  -->
+{% block pageScripts %}
+<script src="{% static 'admin_dashboard/js/staff_users.js' %}"></script>
+{% endblock pageScripts %}

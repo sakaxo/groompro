@@ -92,20 +92,6 @@ class BranchService(models.Model):
         ordering = ['-created_at', '-updated_at'] # descending order
 
 
-# Profile Models for Extended User Roles
-class BranchManagerProfile(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="branch_manager_profile")
-    branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='managers')
-    experience_years = models.IntegerField(null=True, blank=True)
-    certifications = models.TextField(blank=True)
-
-    def __str__(self):
-        return f"Branch Manager Profile: {self.user.get_full_name()}"
-
-    class Meta:
-        verbose_name = "Branch Manager Profile"
-        verbose_name_plural = "Branch Manager Profiles"
 
 
 class SecretaryProfile(models.Model):

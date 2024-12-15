@@ -1,5 +1,9 @@
 from django.urls import path
-from .views import other_views, branch_views , service_views, stylist_views
+from .views import (
+    other_views, branch_views , 
+    service_views, staff_user_views, 
+    stylist_views, manager_views
+    )
 
 app_name = 'admin_app'
 
@@ -37,6 +41,21 @@ urlpatterns = [
   path('api/stylist/add/', stylist_views.add_stylist, name='add_stylist'),
   path('api/stylist/delete/', stylist_views.delete_stylist, name='delete_stylist'),
 
+  # Managers
+  path('managers/', manager_views.managers, name='managers'),
+  path('manager/add/', manager_views.add_manager, name='add_manager'),
+  path('api/managers/', manager_views.get_managers, name='get_managers'),
+  path('api/manager/delete/', manager_views.delete_manager, name='delete_manager'),
+  path('api/branch/<uuid:branch_id>/managers/', manager_views.get_branch_managers, name='get_branch_managers'),
+  path('managers/<uuid:manager_id>/profile/', manager_views.manager_profile, name='manager_profile'),
+
+
+# user management
+  path('staff-users/', staff_user_views.staff_users, name='staff_users'),
+  path('get-users/', staff_user_views.get_users, name='get_users'),
+  path('create-update-user/', staff_user_views.create_update_user, name='create_update_user'),
+  path('user/delete/', staff_user_views.delete_user, name='delete_user'),
+
 
 
 # from below here is not implemented yet
@@ -44,9 +63,7 @@ urlpatterns = [
     # Manage Customers
   path('customers/', other_views.customers, name='customers'),
   
-  # Manage Managers
-  path('managers/', other_views.managers, name='managers'),
-  path('staff-users/', other_views.staff_users, name='staff_users'),
+  
   
   path('appointments/', other_views.appointments, name='appointments'),
   path('leave-management/', other_views.leave_management, name='leave_management'),
