@@ -67,11 +67,7 @@ LOGIN_URL = '/auth/login/'
 
 LOGIN_REQUIRED_IGNORE_VIEW_NAMES = [
     'web_site:home',
-    # 'auth_app:login',
-    # 'auth_app:sign_up',
-    # 'auth_app:password_reset',
-    # 'auth_app:create_password',
-    # 'auth_app:logout',
+    
 ]
 
 LOGIN_REQUIRED_IGNORE_PATHS = [

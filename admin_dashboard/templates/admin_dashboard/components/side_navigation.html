@@ -90,14 +90,7 @@
                   >Branches</a
                 >
               </li>
-              <li class="nav-item">
-                <a
-                  href="{% url 'admin_app:customers' %}"
-                  class="nav-link"
-                  data-key="t-customers"
-                  >Customers</a
-                >
-              </li>
+
               <li class="nav-item">
                 <a
                   href="{% url 'admin_app:managers' %}"
@@ -111,8 +104,18 @@
                   href="{% url 'admin_app:stylists' %}"
                   class="nav-link"
                   data-key="t-stylists"
-                  >Stylists</a
                 >
+                  Stylists
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="{% url 'admin_app:customers' %}"
+                  class="nav-link"
+                  data-key="t-customers"
+                >
+                  Clients
+                </a>
               </li>
             </ul>
           </div>

@@ -13,7 +13,7 @@ User = get_user_model()
 
 def managers(request):
     branches = Branch.objects.all()
-    return render(request, 'admin_dashboard/pages/managers.html', {'branches': branches})
+    return render(request, 'admin_dashboard/pages/people/manager/managers.html', {'branches': branches})
 
 
 
@@ -33,9 +33,7 @@ def get_managers(request):
     search = request.GET.get('search', None)
 
     # Fetch all managers with their related branches and branch counts
-    managers = BranchManager.objects.select_related('user').prefetch_related('branches').annotate(
-        branch_count=Count('branches')
-    )
+    managers = BranchManager.objects.select_related('user').prefetch_related('branches')
 
     # Apply search filter if provided
     if search:
@@ -53,7 +51,7 @@ def get_managers(request):
             'name': manager.user.get_full_name(),
             'email': manager.user.email,
             'phone': manager.user.phone_number,
-            'branch_count': manager.branch_count,  
+            'branch_count': manager.branches.count(),  
             'linkedin': manager.linkedin_handle or None,  
         }
         for manager in managers

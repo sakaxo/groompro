@@ -94,21 +94,6 @@ class BranchService(models.Model):
 
 
 
-class SecretaryProfile(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="secretary_profile")
-    assigned_branch = models.ForeignKey(Branch, on_delete=models.SET_NULL, null=True, blank=True, related_name='secretaries')
-    office_hours = models.CharField(max_length=50, blank=True)
-    notes = models.TextField(blank=True)
-
-    def __str__(self):
-        return f"Secretary Profile: {self.user.get_full_name()}"
-
-    class Meta:
-        verbose_name = "Secretary Profile"
-        verbose_name_plural = "Secretary Profiles"
-
-
 
 
 class CustomerProfile(models.Model):
@@ -128,23 +113,89 @@ class CustomerProfile(models.Model):
 
 
 # Appointment Booking Models
-class Appointment(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    customer = models.ForeignKey('CustomerProfile', on_delete=models.CASCADE, related_name='appointments')
-    # barber = models.ForeignKey('BarberProfile', on_delete=models.SET_NULL, null=True, blank=True, related_name='appointments')
-    branch = models.ForeignKey('Branch', on_delete=models.CASCADE, related_name='appointments')
-    service = models.ForeignKey('Service', on_delete=models.CASCADE, related_name='appointments')
-    appointment_time = models.DateTimeField()
-    status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('completed', 'Completed'), ('cancelled', 'Cancelled')], default='pending')
+from django.db import models
+from django.utils.timezone import now
+from datetime import datetime, timedelta
 
-    def __str__(self):
-        return f"Appointment for {self.customer.user.get_full_name()} with {self.barber.user.get_full_name()} at {self.branch.name} on {self.appointment_time}"
+# class Appointment(models.Model):
+#     STATUS_CHOICES = [
+#         ('pending', 'Pending'),
+#         ('confirmed', 'Confirmed'),
+#         ('completed', 'Completed'),
+#         ('cancelled', 'Cancelled'),
+#     ]
 
-    class Meta:
-        verbose_name = "Appointment"
-        verbose_name_plural = "Appointments"
-        db_table = "appointment"
+#     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+#     customer = models.ForeignKey(
+#         'CustomerProfile', 
+#         on_delete=models.SET_NULL, 
+#         null=True, 
+#         blank=True, 
+#         related_name="appointments"
+#     )
+#     guest_name = models.CharField(max_length=100, blank=True)
+#     guest_email = models.EmailField(blank=True)
+#     guest_phone = models.CharField(max_length=15, blank=True)
+#     stylist = models.ForeignKey('StylistProfile', on_delete=models.SET_NULL, null=True, blank=True)
+#     branch = models.ForeignKey('Branch', on_delete=models.SET_NULL, null=True, blank=True)
+#     service = models.CharField(max_length=100)
+#     date = models.DateField()
+#     time = models.TimeField()
+#     created_at = models.DateTimeField(auto_now_add=True)
+#     updated_at = models.DateTimeField(auto_now=True)
+#     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+#     notes = models.TextField(blank=True)
 
+#     def clean(self):
+#         if not self.customer and not (self.guest_name and self.guest_email and self.guest_phone):
+#             raise ValidationError("Either a registered customer or guest details must be provided.")
+#         if self.date < now().date() or (self.date == now().date() and self.time < now().time()):
+#             raise ValidationError("Appointments cannot be scheduled in the past.")
+
+#     def is_future_appointment(self):
+#         appointment_datetime = datetime.combine(self.date, self.time)
+#         return appointment_datetime > now()
+
+#     def get_customer_display(self):
+#         if self.customer:
+#             return self.customer.get_full_name()
+#         return f"{self.guest_name} (Guest)"
+
+#     def get_contact_info(self):
+#         if self.customer:
+#             return {"email": self.customer.user.email, "phone": self.customer.user.phone_number}
+#         return {"email": self.guest_email, "phone": self.guest_phone}
+
+#     def get_status_label(self):
+#         status_labels = {
+#             'pending': 'Pending Confirmation',
+#             'confirmed': 'Confirmed',
+#             'completed': 'Completed',
+#             'cancelled': 'Cancelled',
+#         }
+#         return status_labels.get(self.status, 'Unknown')
+
+#     def confirm(self):
+#         self.status = 'confirmed'
+#         self.save(update_fields=['status'])
+
+#     def cancel(self):
+#         self.status = 'cancelled'
+#         self.save(update_fields=['status'])
+
+#     def complete(self):
+#         self.status = 'completed'
+#         self.save(update_fields=['status'])
+
+#     @classmethod
+#     def for_customer(cls, customer):
+#         return cls.objects.filter(customer=customer)
+
+#     @classmethod
+#     def upcoming_appointments(cls):
+#         return cls.objects.filter(
+#             date__gt=now().date() | (models.Q(date=now().date()) & models.Q(time__gte=now().time()))
+#         )
 
 # Payroll Management Models
 class Payroll(models.Model):
@@ -200,18 +251,18 @@ class Review(models.Model):
 
 
 # Payment Records Models
-class Payment(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE, related_name='payment')
-    amount = models.DecimalField(max_digits=10, decimal_places=2)
-    payment_method = models.CharField(max_length=20, choices=[('online', 'Online'), ('cash', 'Cash')], default='cash')
-    payment_status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('paid', 'Paid')], default='pending')
-    created_at = models.DateTimeField(auto_now_add=True)
+# class Payment(models.Model):
+#     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+#     appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE, related_name='payment')
+#     amount = models.DecimalField(max_digits=10, decimal_places=2)
+#     payment_method = models.CharField(max_length=20, choices=[('online', 'Online'), ('cash', 'Cash')], default='cash')
+#     payment_status = models.CharField(max_length=20, choices=[('pending', 'Pending'), ('paid', 'Paid')], default='pending')
+#     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
-        return f"Payment of {self.amount} for {self.appointment}"
+#     def __str__(self):
+#         return f"Payment of {self.amount} for {self.appointment}"
 
-    class Meta:
-        verbose_name = "Payment"
-        verbose_name_plural = "Payments"
-        db_table = "payment"
+#     class Meta:
+#         verbose_name = "Payment"
+#         verbose_name_plural = "Payments"
+#         db_table = "payment"

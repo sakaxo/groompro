@@ -11,8 +11,11 @@
       crossorigin="anonymous"
     />
   </head>
-  <body class="bg-light">
-    <main class="container py-4">
+  <body>
+    <header class="container">
+      {% include 'web_site/components/navigation.html' %}
+    </header>
+    <main class="container py-4 bg-light">
       <h1 class="text-center text-info py-3 mb-3">{{site_name}}</h1>
       <p class="lead">
         Welcome to {{site_short_name}}, your comprehensive Salon Management

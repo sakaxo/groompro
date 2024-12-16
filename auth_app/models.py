@@ -103,6 +103,14 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
             self.profile_pic.delete()
         super().delete(*args, **kwargs)
 
+    
+    def save(self, *args, **kwargs):
+        # Capitalize first and last names, and convert email to lowercase
+        self.first_name = self.first_name.title()
+        self.last_name = self.last_name.title()
+        self.email = self.email.lower()
+        super(CustomUser, self).save(*args, **kwargs)
+
         
 
 
