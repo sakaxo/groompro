@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for branch in branches %}
+    <div class="col">
+      <div class="card h-100">
+        <!-- Branch Image -->
+        <img
+          src="https://ui-avatars.com/api/?name={{ branch.name }}&background=random"
+          class="card-img-top"
+          alt="{{ branch.name }}"
+          loading="lazy"
+        />
+
+        <!-- Card Body -->
+        <div class="card-body">
+          <h5 class="card-title">{{ branch.name }}</h5>
+          <p class="card-text">
+            {{ branch.location }}<br />
+            Phone: {{ branch.phone }}<br />
+            Email: {{ branch.email }}
+          </p>
+          <button
+            class="btn btn-primary"
+            hx-get="{% url 'booking:step_stylist' %}?branch_id={{ branch.id }}"
+            hx-target="#dynamic-step-content"
+          >
+            Select Branch
+          </button>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer text-muted text-center">
+          Open from 9:00 AM to 9:00 PM
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col">
+      <div class="alert alert-warning" role="alert">No branches available.</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

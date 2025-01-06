@@ -29,4 +29,5 @@ urlpatterns = [
     path('client/', include('customer_dashboard.urls')),
     # path('', include('core_app.urls')),
     path('', include('web_site.urls')),
+    path('booking/', include('booking.urls')),
 ]

@@ -1,0 +1,10 @@
+<div>
+  <h3>Available Time Slots</h3>
+  <ul>
+    {% for time in available_times %}
+    <li>
+      <button class="btn btn-link">{{ time }}</button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

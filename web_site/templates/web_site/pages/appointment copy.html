@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GroomPro Booking</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Sidebar Styling */
+      .sidebar {
+        background-color: #6c63ff; /* Purple sidebar */
+        color: #fff;
+        min-height: 100vh;
+      }
+      .sidebar a {
+        color: #fff;
+        text-decoration: none;
+      }
+      .sidebar .step-active {
+        color: #4cff89; /* Green for active step */
+      }
+      /* Location Card Styling */
+      .location-box {
+        border: 2px solid #6c63ff;
+        border-radius: 8px;
+        transition: box-shadow 0.3s;
+        cursor: pointer;
+      }
+      .location-box:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+      /* Next Button Styling */
+      .btn-next {
+        background-color: #6c63ff;
+        color: white;
+      }
+      .btn-next:hover {
+        background-color: #574bff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 sidebar d-none d-md-flex flex-column p-4">
+          <h4 class="mb-4">
+            <img
+              src="logo.png"
+              alt="GroomPro Logo"
+              class="me-2"
+              style="height: 30px"
+            />
+            GroomPro
+          </h4>
+          <ul class="list-unstyled">
+            <li class="mb-2"><span class="step-active">✔</span> Location</li>
+            <li class="mb-2">2. Barbers</li>
+            <li class="mb-2">3. Service</li>
+            <li class="mb-2">4. Extras</li>
+            <li class="mb-2">5. Date & Time</li>
+          </ul>
+          <div class="mt-auto">
+            <p class="small mb-0">Have any questions?</p>
+            <p class="small">
+              <a href="tel:01707931055" class="text-white">01707 931055</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Main Content with Tabs -->
+        <div class="col-md-9 p-4">
+          <!-- Bootstrap Tabs -->
+          <ul class="nav nav-tabs" id="bookingTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="location-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#location"
+                type="button"
+                role="tab"
+                aria-controls="location"
+                aria-selected="true"
+              >
+                Location
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="barbers-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#barbers"
+                type="button"
+                role="tab"
+                aria-controls="barbers"
+                aria-selected="false"
+              >
+                Barbers
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="service-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#service"
+                type="button"
+                role="tab"
+                aria-controls="service"
+                aria-selected="false"
+              >
+                Service
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="extras-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#extras"
+                type="button"
+                role="tab"
+                aria-controls="extras"
+                aria-selected="false"
+              >
+                Extras
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="datetime-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#datetime"
+                type="button"
+                role="tab"
+                aria-controls="datetime"
+                aria-selected="false"
+              >
+                Date & Time
+              </button>
+            </li>
+          </ul>
+
+          <!-- Tab Content -->
+          <div class="tab-content mt-4" id="bookingTabsContent">
+            <!-- Location Tab -->
+            <div
+              class="tab-pane fade show active"
+              id="location"
+              role="tabpanel"
+              aria-labelledby="location-tab"
+            >
+              <h4>Select Location</h4>
+              <div class="row">
+                <div class="col-md-6 col-lg-4 mb-3">
+                  <div class="p-3 text-center location-box">
+                    <img
+                      src="barber-shop.jpg"
+                      alt="Barbershop"
+                      class="img-fluid rounded-circle mb-3"
+                      style="width: 80px; height: 80px"
+                    />
+                    <h5 class="mb-1">GroomPro Barbers</h5>
+                    <p class="small text-muted mb-0">
+                      20 Market Place, Hatfield, UK
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barbers Tab -->
+            <div
+              class="tab-pane fade"
+              id="barbers"
+              role="tabpanel"
+              aria-labelledby="barbers-tab"
+            >
+              <h4>Select Barber</h4>
+              <p>List of available barbers will be displayed here...</p>
+            </div>
+
+            <!-- Service Tab -->
+            <div
+              class="tab-pane fade"
+              id="service"
+              role="tabpanel"
+              aria-labelledby="service-tab"
+            >
+              <h4>Select Service</h4>
+              <p>Available services will be displayed here...</p>
+            </div>
+
+            <!-- Extras Tab -->
+            <div
+              class="tab-pane fade"
+              id="extras"
+              role="tabpanel"
+              aria-labelledby="extras-tab"
+            >
+              <h4>Select Service Extras</h4>
+              <p>Extras such as add-ons will be displayed here...</p>
+            </div>
+
+            <!-- Date & Time Tab -->
+            <div
+              class="tab-pane fade"
+              id="datetime"
+              role="tabpanel"
+              aria-labelledby="datetime-tab"
+            >
+              <h4>Select Date & Time</h4>
+              <p>Date and time selection will be implemented here...</p>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-light">Back</button>
+            <button class="btn btn-next">Next Step</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+  </body>
+</html>

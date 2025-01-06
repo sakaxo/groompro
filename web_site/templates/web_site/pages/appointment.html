@@ -1,0 +1,60 @@
+{% extends 'web_site/base.html' %} {% block content %}
+<div class="container py-4">
+  <h1 class="text-center mb-4">Book Your Appointment</h1>
+  <div class="booking-steps">
+    <!-- Progress Indicator -->
+    <div class="progress mb-4">
+      <div
+        class="progress-bar"
+        id="progress-bar"
+        role="progressbar"
+        style="width: 14%"
+        aria-valuenow="1"
+        aria-valuemin="0"
+        aria-valuemax="7"
+      >
+        Step 1 of 7
+      </div>
+    </div>
+
+    <!-- Step Content -->
+    <div id="booking-steps-container">
+      <!-- Step 1: Select Location -->
+      <div id="step-1" class="booking-step">
+        <h2 class="mb-2">Select a Location</h2>
+        <!-- <p>Choose your preferred branch.</p> -->
+        <div
+          class="branch-list"
+          hx-get="{% url 'booking:step_location' %}"
+          hx-target="#step-1-content"
+          hx-trigger="load"
+        >
+          <div id="step-1-content">Loading...</div>
+        </div>
+        <button class="btn btn-primary mt-3 d-none" id="next-step-1">
+          Next
+        </button>
+      </div>
+
+      <!-- Placeholder for other steps -->
+      <div id="dynamic-step-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HTMX Scripts -->
+<script>
+  document.addEventListener("htmx:afterSwap", function (event) {
+    // Enable "Next" button after content load
+    if (event.detail.target.id === "step-1-content") {
+      document.getElementById("next-step-1").classList.remove("d-none");
+    }
+  });
+
+  document.getElementById("next-step-1").addEventListener("click", function () {
+    document.getElementById("step-1").classList.add("d-none");
+    document.getElementById("dynamic-step-content").innerHTML =
+      '<div hx-get="{% url "booking:step_stylist" %}" hx-target="#dynamic-step-content">Loading...</div>';
+  });
+</script>
+{% endblock %}

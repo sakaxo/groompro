@@ -1,0 +1,18 @@
+<div>
+  <h3>Available Stylists</h3>
+  <ul>
+    {% for stylist in stylists %}
+    <li>
+      <button
+        class="btn btn-link"
+        hx-get="{% url 'booking:step_service' %}?stylist_id={{ stylist.id }}"
+        hx-target="#dynamic-step-content"
+      >
+        {{ stylist.user.get_full_name }}
+      </button>
+    </li>
+    {% empty %}
+    <li>No stylists available.</li>
+    {% endfor %}
+  </ul>
+</div>

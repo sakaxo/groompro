@@ -41,6 +41,7 @@ INSTALLED_APPS = [
 
     # Custom apps
     'web_site',
+    'booking',
     'auth_app',
     'core_app',
     'admin_dashboard',
@@ -58,7 +59,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'login_required.middleware.LoginRequiredMiddleware',
+    'login_required.middleware.LoginRequiredMiddleware', # third-party middleware for login required
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -67,6 +68,10 @@ LOGIN_URL = '/auth/login/'
 
 LOGIN_REQUIRED_IGNORE_VIEW_NAMES = [
     'web_site:home',
+    'web_site:about',
+    'web_site:contact',
+    'web_site:services',
+    'web_site:appointment',
     
 ]
 

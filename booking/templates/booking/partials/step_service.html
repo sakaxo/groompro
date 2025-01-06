@@ -1,0 +1,16 @@
+<div>
+  <h3>Select a Service</h3>
+  <ul>
+    {% for service in services %}
+    <li>
+      <button
+        class="btn btn-link"
+        hx-get="{% url 'booking:step_datetime' %}?service_id={{ service.id }}"
+        hx-target="#dynamic-step-content"
+      >
+        {{ service.name }} - {{ service.base_price }}
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
